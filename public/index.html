@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuhas Mehendi | Henna Art, Classes & Products</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --green-dark: #0b3025;
+    --green: #14513c;
+    --gold: #d4a84b;
+    --gold-light: #f3dfa2;
+    --cream: #fbf6ea;
+    --ink: #1f2a24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', Arial, sans-serif; background: var(--cream); color: var(--ink); line-height: 1.65; font-size: 17px; overflow-x: hidden; }
+  h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+  img { max-width: 100%; display: block; }
+
+  /* ---------- NAVIGATION ---------- */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(11, 48, 37, 0.96); backdrop-filter: blur(8px); border-bottom: 2px solid var(--gold); }
+  .nav { max-width: 1250px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; }
+  .logo { font-family: 'Playfair Display', Georgia, serif; font-size: 1.8rem; color: var(--gold-light); text-decoration: none; letter-spacing: 1px; }
+  .logo span { color: var(--gold); }
+  .menu { display: flex; gap: 6px; list-style: none; align-items: center; }
+  .menu a { color: #eef3ea; text-decoration: none; font-size: 1.02rem; padding: 9px 18px; border-radius: 30px; transition: 0.3s; }
+  .menu a:hover, .menu a.active { background: var(--gold); color: var(--green-dark); }
+  .burger { display: none; background: none; border: 0; cursor: pointer; font-size: 2rem; color: var(--gold-light); }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; overflow: hidden; color: #fff;
+    background: radial-gradient(circle at 15% 20%, rgba(212,168,75,0.22), transparent 40%), radial-gradient(circle at 90% 80%, rgba(212,168,75,0.15), transparent 45%), linear-gradient(135deg, var(--green-dark), var(--green)); }
+  .hero-inner { max-width: 1250px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 50px; align-items: center; padding: 80px 22px 110px; }
+  .tagline { color: var(--gold); letter-spacing: 5px; text-transform: uppercase; font-size: 0.92rem; margin-bottom: 16px; opacity: 0; animation: fadeUp 0.9s 0.1s ease forwards; }
+  .hero p.lead { font-weight: 300; font-size: 1.28rem; max-width: 560px; color: #e6efe6; opacity: 0; animation: fadeUp 1s 1.7s ease forwards; }
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; opacity: 0; animation: fadeUp 1s 2s ease forwards; }
+  .btn { display: inline-block; text-decoration: none; padding: 15px 34px; border-radius: 40px; font-weight: 500; font-size: 1.05rem; transition: 0.3s; }
+  .btn-gold { background: linear-gradient(135deg, var(--gold), #b98a2c); color: var(--green-dark); }
+  .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
+  .btn-outline { border: 1.5px solid var(--gold); color: var(--gold-light); }
+  .btn-outline:hover { background: var(--gold); color: var(--green-dark); }
+  .guest-note { margin-top: 20px; font-size: 0.95rem; color: #cfe0d2; opacity: 0; animation: fadeUp 1s 2.3s ease forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+  /* animated title: every letter rises in, then a gold shine travels across */
+  h1.fx { font-size: clamp(2.9rem, 6.4vw, 5.2rem); line-height: 1.08; color: var(--gold-light); margin-bottom: 22px; }
+  .fx .w { display: inline-block; white-space: nowrap; }
+  .fx .l { display: inline-block; opacity: 0; transform: translateY(0.7em) rotate(5deg); filter: blur(8px);
+    background: linear-gradient(110deg, #e0b653 0%, #f3dfa2 32%, #fffbe8 50%, #f3dfa2 68%, #d4a84b 100%);
+    background-size: 300% 100%; background-position: 100% 0;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    animation: letterIn 0.9s cubic-bezier(.2,.8,.2,1) forwards, glint 4.6s ease-in-out infinite;
+    animation-delay: calc(0.3s + var(--i) * 45ms), calc(2.4s + var(--i) * 70ms); }
+  @keyframes letterIn { to { opacity: 1; transform: none; filter: none; } }
+  @keyframes glint { 0% { background-position: 100% 0; } 45%, 100% { background-position: 0% 0; } }
+
+  /* social buttons */
+  .social { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; opacity: 0; animation: fadeUp 1s 2.5s ease forwards; }
+  .soc { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; padding: 10px 20px; border-radius: 30px; font-size: 0.98rem; font-weight: 500; color: var(--gold-light); border: 1.5px solid rgba(243,223,162,0.55); transition: 0.3s; }
+  .soc:hover { background: var(--gold); color: var(--green-dark); transform: translateY(-3px); }
+  .soc svg { width: 22px; height: 22px; flex: none; }
+
+  /* hero pictures */
+  .visual { position: relative; display: flex; justify-content: center; }
+  .arch-wrap { position: relative; width: 100%; display: flex; justify-content: center; }
+  .arch-wrap::before { content: ""; position: absolute; width: 84%; height: 100%; border: 2px solid var(--gold); border-radius: 999px 999px 26px 26px; transform: translate(16px, 16px); opacity: 0.7; }
+  .arch { position: relative; width: 84%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center; border-radius: 999px 999px 26px 26px; border: 5px solid var(--gold); background: var(--green); box-shadow: 0 25px 50px rgba(0,0,0,0.45); animation: float 6s ease-in-out infinite; }
+  .orb { position: absolute; left: 0; bottom: 6%; width: 38%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 4px solid var(--gold); box-shadow: 0 20px 40px rgba(0,0,0,0.45); animation: float 7s ease-in-out infinite reverse; background: var(--green); }
+  .orb img { width: 100%; height: 100%; object-fit: cover; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .spark { position: absolute; color: var(--gold-light); animation: twinkle 3s ease-in-out infinite; pointer-events: none; }
+  .s1 { top: 4%; left: 6%; font-size: 1.8rem; }
+  .s2 { top: 40%; right: -2%; font-size: 1.3rem; animation-delay: 1s; }
+  .s3 { bottom: 2%; right: 14%; font-size: 1.6rem; animation-delay: 2s; }
+  @keyframes twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(20deg); } }
+  .wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 64px; display: block; }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 90px 22px; }
+  .container { max-width: 1250px; margin: 0 auto; }
+  .section-title { text-align: center; margin-bottom: 52px; }
+  .section-title small { color: #b98a2c; letter-spacing: 5px; text-transform: uppercase; font-size: 0.9rem; }
+  .section-title h2 { font-size: clamp(2.2rem, 4.6vw, 3.3rem); color: var(--green); margin-top: 8px; line-height: 1.1; }
+  .section-title .line { width: 90px; height: 3px; background: var(--gold); margin: 16px auto 0; border-radius: 3px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 30px; }
+  .card { background: #fff; padding: 42px 30px; text-align: center; border-radius: 24px; border-bottom: 4px solid var(--gold); box-shadow: 0 10px 30px rgba(11,48,37,0.08); transition: 0.35s; }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 18px 40px rgba(11,48,37,0.18); }
+  .icon { width: 80px; height: 80px; margin: 0 auto 20px; border-radius: 50%; display: grid; place-items: center; font-size: 2.2rem; background: linear-gradient(135deg, var(--green), var(--green-dark)); color: var(--gold-light); }
+  .card h3 { color: var(--green); margin-bottom: 12px; font-size: 1.7rem; }
+  .card p { font-size: 1.02rem; color: #4d5b53; margin-bottom: 20px; }
+  .card a { color: var(--green); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--gold); font-size: 1.02rem; }
+
+  /* gallery */
+  .gallery { background: linear-gradient(180deg, var(--cream), #f4ecd8); }
+  .gal-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; }
+  .shot { position: relative; height: 480px; border-radius: 28px; overflow: hidden; background: var(--green); box-shadow: 0 18px 44px rgba(11,48,37,0.2); border: 4px solid #fff; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+  .shot:hover img { transform: scale(1.07); }
+  .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,48,37,0.35), transparent 40%); pointer-events: none; }
+
+  /* follow */
+  .follow { background: linear-gradient(135deg, var(--green-dark), var(--green)); color: #fff; text-align: center; border-top: 3px solid var(--gold); }
+  .follow h2 { color: var(--gold-light); font-size: clamp(2.1rem, 4.4vw, 3.1rem); margin-bottom: 10px; line-height: 1.1; }
+  .follow p { max-width: 560px; margin: 0 auto 28px; font-weight: 300; font-size: 1.12rem; color: #e6efe6; }
+  .follow .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .big-soc { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; padding: 16px 30px; border-radius: 50px; font-size: 1.1rem; font-weight: 500; color: var(--green-dark); background: linear-gradient(135deg, var(--gold-light), var(--gold)); transition: 0.3s; }
+  .big-soc:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0,0,0.35); }
+  .big-soc svg { width: 28px; height: 28px; }
+
+  /* banner */
+  .banner { background: var(--cream); text-align: center; }
+  .banner h2 { color: var(--green); font-size: clamp(2.1rem, 4.4vw, 3.1rem); margin-bottom: 12px; line-height: 1.1; }
+  .banner p { max-width: 620px; margin: 0 auto 28px; font-weight: 300; font-size: 1.12rem; color: #4d5b53; }
+  .banner .btns { justify-content: center; opacity: 1; animation: none; margin-top: 0; }
+  .banner .btn-outline { color: var(--green); border-color: var(--green); }
+  .banner .btn-outline:hover { background: var(--green); color: var(--gold-light); }
+
+  /* ---------- FOOTER ---------- */
+  footer { background: #071f17; color: #c9d8cb; text-align: center; padding: 38px 22px; font-size: 1rem; }
+  footer b { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+  footer .icons { display: flex; justify-content: center; gap: 14px; margin: 14px 0; }
+  footer .icons a { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--gold-light); border: 1.5px solid rgba(243,223,162,0.5); transition: 0.3s; }
+  footer .icons a:hover { background: var(--gold); color: var(--green-dark); }
+  footer .icons svg { width: 22px; height: 22px; }
+  footer .admin { color: var(--gold-light); font-size: 0.85rem; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 960px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; padding: 56px 22px 100px; }
+    .hero p.lead { margin: 0 auto; }
+    .btns, .social { justify-content: center; }
+    .visual { order: -1; max-width: 400px; margin: 0 auto; width: 100%; }
+    .gal-grid { grid-template-columns: 1fr; }
+    .shot { height: 380px; }
+  }
+  @media (max-width: 800px) {
+    .burger { display: block; }
+    .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--green-dark); padding: 14px; border-bottom: 2px solid var(--gold); }
+    .menu.open { display: flex; }
+    .menu a { display: block; text-align: center; width: 100%; }
+    section { padding: 64px 18px; }
+  }
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .shot { height: 300px; border-radius: 20px; }
+    .btn { padding: 14px 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fx .l, .tagline, .hero p.lead, .btns, .guest-note, .social { opacity: 1; transform: none; filter: none; animation: none; }
+    .arch, .orb, .spark, .cta { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Zuhas <span>Mehendi</span></a>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Open menu">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="appointments.html">Appointments</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="tagline">✦ Handcrafted Henna Art ✦</div>
+        <h1 class="fx" id="title" data-text="Beautiful designs for your most beautiful moments">Beautiful designs for your most beautiful moments</h1>
+        <p class="lead">From bridal masterpieces to festive patterns, Ms Zuhara brings every story to life in intricate, natural mehendi.</p>
+        <div class="btns">
+          <a href="appointments.html" class="btn btn-gold">Book an Appointment</a>
+          <a href="classes.html" class="btn btn-outline">Join a Class</a>
+          <a href="products.html" class="btn btn-outline">Shop Products</a>
+        </div>
+        <div class="social">
+          <a class="soc" href="https://www.instagram.com/zuhas_mehendi_kandy?srtk=bWRmdXlraXhrMTZu" target="_blank" rel="noopener noreferrer" aria-label="Zuhas Mehendi on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            Instagram
+          </a>
+          <a class="soc" href="https://www.tiktok.com/@zuhas_mehendi.kandy" target="_blank" rel="noopener noreferrer" aria-label="Zuhas Mehendi on TikTok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14 3c.4 2.7 2.2 4.4 5 4.7"/></svg>
+            TikTok
+          </a>
+        </div>
+        <p class="guest-note">✦ No account needed. Just pick, book and order.</p>
+      </div>
+
+      <div class="visual">
+        <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+        <div class="arch-wrap">
+          <img class="arch" src="images/mehendi-hero.png" alt="Beautiful mehendi design" onerror="this.style.visibility='hidden'">
+        </div>
+        <div class="orb"><img src="images/Screenshot%202026-10-21%20214809.png" alt="" onerror="this.parentNode.remove()"></div>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,30 C240,70 480,0 720,30 C960,60 1200,10 1440,35 L1440,60 L0,60 Z" fill="#fbf6ea"/>
+    </svg>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <small>What We Offer</small>
+        <h2>Art, Learning &amp; Natural Care</h2>
+        <div class="line"></div>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">✋</div>
+          <h3>Mehendi Appointments</h3>
+          <p>Book bridal, party or festive designs. Prefer to chat first? Call Ms Zuhara to discuss your design.</p>
+          <a href="appointments.html">Book Now →</a>
+        </div>
+        <div class="card">
+          <div class="icon">🎓</div>
+          <h3>Mehendi Classes</h3>
+          <p>Learn the art step by step in small batches of 10. Reserve your seat online in a minute.</p>
+          <a href="classes.html">See Classes →</a>
+        </div>
+        <div class="card">
+          <div class="icon">🌿</div>
+          <h3>Natural Products</h3>
+          <p>Henna powder, oils, cones and tools for rich, lasting colour, delivered to your door.</p>
+          <a href="products.html">Shop Products →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="container">
+      <div class="section-title">
+        <small>Our Work</small>
+        <h2>Henna, handcrafted with love</h2>
+        <div class="line"></div>
+      </div>
+      <div class="gal-grid">
+        <div class="shot"><img src="images/Screenshot%202026-10-22%20072859.png" alt="Henna design by Zuhas Mehendi" onerror="this.parentNode.remove()"></div>
+        <div class="shot"><img src="images/Screenshot%202026-10-21%20214809.png" alt="Henna design by Zuhas Mehendi" onerror="this.parentNode.remove()"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="follow">
+    <div class="container">
+      <h2>Follow Zuha</h2>
+      <p>See new designs, bridal stories and class moments on Instagram and TikTok.</p>
+      <div class="row">
+        <a class="big-soc" href="https://www.instagram.com/zuhas_mehendi_kandy?srtk=bWRmdXlraXhrMTZu" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+        <a class="big-soc" href="https://www.tiktok.com/@zuhas_mehendi.kandy" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14 3c.4 2.7 2.2 4.4 5 4.7"/></svg>
+          TikTok
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <div class="container">
+      <h2>Your story, drawn in henna</h2>
+      <p>Book your appointment, reserve a seat in our next batch, or order your favourite products. No account needed.</p>
+      <div class="btns">
+        <a href="appointments.html" class="btn btn-gold">Book an Appointment</a>
+        <a href="classes.html" class="btn btn-outline">Join a Class</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>Zuhas Mehendi</b>
+  <div class="icons">
+    <a href="https://www.instagram.com/zuhas_mehendi_kandy?srtk=bWRmdXlraXhrMTZu" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="https://www.tiktok.com/@zuhas_mehendi.kandy" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.6 3.6 0 1 1-3.6-3.6"/><path d="M14 3c.4 2.7 2.2 4.4 5 4.7"/></svg>
+    </a>
+  </div>
+  © 2026 Zuhas Mehendi. All rights reserved.<br>
+  <a class="admin" href="login.html">Admin login</a>
+</footer>
+
+<script>
+  // Title effect: split the title into letters, each one animates in
+  (function () {
+    var h = document.getElementById('title');
+    var text = h.getAttribute('data-text');
+    h.setAttribute('aria-label', text);
+    var i = 0;
+    h.innerHTML = text.split(' ').map(function (word) {
+      return '<span class="w" aria-hidden="true">' + word.split('').map(function (c) {
+        return '<span class="l" style="--i:' + (i++) + '">' + c + '</span>';
+      }).join('') + '</span>';
+    }).join(' ');
+  })();
+
+  // An Admin link and Logout appear only for the admin
+  fetch('/me').then(function (r) { return r.json(); }).then(function (me) {
+    if (!me.loggedIn || me.role !== 'admin') return;
+    var menu = document.getElementById('menu');
+    var a = document.createElement('li');
+    a.innerHTML = '<a href="admin-dashboard.html">Admin</a>';
+    menu.appendChild(a);
+    var o = document.createElement('li');
+    o.innerHTML = '<a href="#">Logout</a>';
+    o.firstChild.onclick = function (e) {
+      e.preventDefault();
+      fetch('/logout', { method: 'POST' }).then(function () {
+        try { localStorage.removeItem('zm_user'); } catch (err) {}
+        location.reload();
+      });
+    };
+    menu.appendChild(o);
+  }).catch(function () {});
+</script>
+
+</body>
+</html>

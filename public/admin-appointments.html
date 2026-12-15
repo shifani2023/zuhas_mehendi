@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin: Appointments | Zuhas Mehendi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --night: #0b3025;
+    --emerald: #14513c;
+    --gold: #d4a84b;
+    --gold-light: #f3dfa2;
+    --bg: #f1ede0;
+    --sand: #f7f0dc;
+    --ink: #22302a;
+    --danger: #b3261e;
+    --good: #1b7a4b;
+    --wa: #1da851;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Poppins', Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+
+  header { background: var(--night); border-bottom: 3px solid var(--gold); }
+  .top { max-width: 1200px; margin: 0 auto; padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .top h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--gold-light); }
+  .top h1 span { color: var(--gold); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin-left: 10px; font-family: 'Poppins', sans-serif; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .top nav a, .top nav button { color: var(--gold-light); text-decoration: none; font-family: inherit; font-size: 0.88rem; background: none; padding: 7px 16px; border: 1px solid rgba(243,223,162,0.5); border-radius: 30px; cursor: pointer; transition: 0.3s; }
+  .top nav a:hover, .top nav button:hover { background: var(--gold); color: var(--night); }
+  .top nav a.on { background: var(--gold); color: var(--night); font-weight: 600; }
+  .who { display: none; font-size: 0.85rem; font-weight: 500; padding: 7px 16px; border-radius: 30px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--night); }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 26px 22px 60px; }
+  .denied { max-width: 520px; margin: 60px auto; background: #fff; border-radius: 22px; padding: 40px 30px; text-align: center; border-top: 5px solid var(--gold); box-shadow: 0 14px 40px rgba(0,0,0,0.12); }
+  .denied h2 { font-family: 'Playfair Display', serif; color: var(--emerald); font-size: 1.8rem; margin-bottom: 10px; }
+  .denied p { color: #5b6a60; margin-bottom: 20px; }
+  .btn-go { display: inline-block; text-decoration: none; padding: 12px 26px; border-radius: 30px; background: linear-gradient(135deg, var(--emerald), var(--night)); color: var(--gold-light); border-bottom: 3px solid var(--gold); }
+
+  .panel { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 8px 26px rgba(11,48,37,0.08); border-top: 5px solid var(--gold); margin-bottom: 24px; }
+  .panel.wait { border-top-color: #e0912b; }
+  .panel.sched { border-top-color: var(--emerald); }
+  .panel h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--emerald); }
+  .panel .hint { font-size: 0.84rem; color: #6c7a70; margin: 2px 0 16px; }
+  .count { background: var(--gold); color: var(--night); border-radius: 20px; padding: 1px 11px; font-size: 0.85rem; font-weight: 600; margin-left: 6px; font-family: 'Poppins', sans-serif; }
+  #msg { min-height: 22px; font-size: 0.92rem; text-align: center; margin-bottom: 14px; }
+  #msg.good { color: var(--good); }
+  #msg.bad { color: var(--danger); }
+
+  /* waiting requests */
+  .req { display: grid; grid-template-columns: 150px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px dashed #e3d9bf; }
+  .req:last-child { border-bottom: 0; }
+  .when b { display: block; color: var(--emerald); font-size: 0.98rem; }
+  .when span { font-size: 0.8rem; color: #6c7a70; }
+  .who2 b { font-size: 1.02rem; color: var(--ink); }
+  .who2 a { color: var(--emerald); font-size: 0.88rem; }
+  .who2 small { display: block; color: #6c7a70; font-size: 0.76rem; }
+
+  /* confirmed schedule */
+  .next { background: #eef8f1; border-left: 5px solid var(--good); border-radius: 10px; padding: 11px 16px; font-size: 0.92rem; margin-bottom: 16px; }
+  .day { margin-bottom: 14px; border: 1.5px solid #e3d9bf; border-radius: 16px; overflow: hidden; }
+  .day.today { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(20,81,60,0.12); }
+  .dh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 16px; background: var(--sand); font-weight: 600; color: var(--emerald); font-size: 0.93rem; }
+  .dh .rel { font-weight: 500; color: #5b6a60; font-size: 0.82rem; }
+  .day.today .dh { background: var(--emerald); color: var(--gold-light); }
+  .day.today .dh .rel { color: var(--gold-light); }
+  .appt { display: grid; grid-template-columns: 170px 1fr auto; gap: 12px; align-items: center; padding: 12px 16px; border-top: 1px solid #efe7d2; }
+  .appt .slot b { display: block; font-size: 0.93rem; color: var(--emerald); }
+  .appt .slot span { font-size: 0.78rem; color: #6c7a70; }
+  .appt .nm b { font-size: 1rem; }
+  .appt .nm a { color: var(--emerald); font-size: 0.86rem; }
+
+  .pill { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+  .pill.pending { background: #fdeed8; color: #b8650b; }
+  .pill.confirmed { background: #e1f4e8; color: var(--good); }
+  .pill.declined { background: #fbe0de; color: var(--danger); }
+  .pill.fest { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--night); margin-left: 6px; }
+
+  .acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .acts button { border: 0; border-radius: 20px; padding: 8px 16px; font-family: inherit; font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: 0.2s; }
+  .acts button:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.18); }
+  .a-ok { background: var(--good); color: #fff; }
+  .a-no { background: var(--danger); color: #fff; }
+  .a-wa { background: var(--wa); color: #fff; }
+  .a-del { background: #e8e4d4; color: #5b6a60; }
+  .none { text-align: center; padding: 30px 10px; color: #6c7a70; font-size: 0.92rem; }
+
+  details.panel summary { cursor: pointer; font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; color: var(--emerald); }
+  details.panel[open] summary { margin-bottom: 14px; }
+  .hrow { display: grid; grid-template-columns: 150px 1fr auto auto; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px dashed #e3d9bf; font-size: 0.88rem; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .rule-box { border: 1.5px solid #e3d9bf; border-radius: 16px; padding: 18px; background: #fffdf7; }
+  .rule-box h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--emerald); }
+  .rule-box .hint { margin-bottom: 12px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: var(--emerald); font-weight: 500; margin-bottom: 4px; }
+  .field input { width: 100%; padding: 10px 12px; font-family: inherit; font-size: 0.92rem; color: var(--ink); border: 1.5px solid #e3d9bf; border-radius: 12px; background: #fff; outline: none; }
+  .field input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,168,75,0.22); }
+  .add { width: 100%; padding: 11px; border: 0; border-radius: 30px; background: linear-gradient(135deg, var(--emerald), var(--night)); color: var(--gold-light); border-bottom: 3px solid var(--gold); font-family: inherit; font-size: 0.9rem; font-weight: 500; cursor: pointer; }
+  ul.rules { list-style: none; margin-top: 14px; }
+  ul.rules li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px dashed #e3d9bf; font-size: 0.86rem; }
+  ul.rules b { color: var(--emerald); }
+  ul.rules button { border: 0; background: #fbe0de; color: var(--danger); border-radius: 20px; padding: 5px 12px; font-family: inherit; font-size: 0.76rem; cursor: pointer; }
+  .muted { color: #6c7a70; font-size: 0.78rem; }
+
+  @media (max-width: 800px) {
+    .req, .appt, .hrow { grid-template-columns: 1fr; gap: 6px; }
+    .two { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) { main { padding: 18px 12px 50px; } .panel { padding: 16px; } .row { grid-template-columns: 1fr; } .top h1 span { display: block; margin: 2px 0 0; } }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <h1>Zuhas Mehendi <span>Admin Panel</span></h1>
+    <nav>
+      <span class="who" id="who"></span>
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="admin-orders.html">Orders</a>
+      <a href="admin.html">Products</a>
+      <a href="admin-classes.html">Classes</a>
+      <a href="admin-appointments.html" class="on">Appointments</a>
+      <a href="index.html">Home</a>
+      <button id="logout">Logout</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="denied" id="denied" style="display:none">
+    <h2>Admin only</h2>
+    <p id="deniedText">Please log in with the admin account to manage appointments.</p>
+    <a href="login.html" class="btn-go">Go to Login</a>
+  </section>
+
+  <div id="app" style="display:none">
+    <p id="msg"></p>
+
+    <!-- 1. waiting for you -->
+    <section class="panel wait">
+      <h2>⏳ Waiting for your confirmation <span class="count" id="waitCount">0</span></h2>
+      <p class="hint">Confirm a request and it moves into your schedule below. Decline it to free the slot.</p>
+      <div id="waitList"></div>
+    </section>
+
+    <!-- 2. the confirmed schedule -->
+    <section class="panel sched">
+      <h2>📅 My confirmed schedule <span class="count" id="schedCount">0</span></h2>
+      <p class="hint">Every confirmed appointment from today onwards, in date order. Nothing disappears from here until the day has passed.</p>
+      <div id="nextLine"></div>
+      <div id="schedule"></div>
+    </section>
+
+    <!-- 3. history -->
+    <details class="panel">
+      <summary>History: past and declined appointments <span class="count" id="histCount">0</span></summary>
+      <div id="history"></div>
+    </details>
+
+    <!-- 4. calendar settings -->
+    <details class="panel">
+      <summary>Calendar settings: festival weeks and blocked dates</summary>
+      <p class="hint">Class days are blocked automatically (only the 2 hours of the class). Use these two boxes for everything else.</p>
+      <div class="two">
+        <div class="rule-box">
+          <h3>🎉 Festival weeks (Eid)</h3>
+          <p class="hint">On these days the 2-slot limit is lifted, so customers can send unlimited requests.</p>
+          <form id="festForm">
+            <div class="field"><label for="fest_label">Name</label><input id="fest_label" type="text" maxlength="80" placeholder="Eid ul Fitr week"></div>
+            <div class="row">
+              <div class="field"><label for="fest_start">From</label><input id="fest_start" type="date"></div>
+              <div class="field"><label for="fest_end">To</label><input id="fest_end" type="date"></div>
+            </div>
+            <button type="submit" class="add">Add festival week</button>
+          </form>
+          <ul class="rules" id="festList"></ul>
+        </div>
+        <div class="rule-box">
+          <h3>⛔ Blocked dates (not available)</h3>
+          <p class="hint">Customers cannot book these days, for example when Zuha is away.</p>
+          <form id="blockForm">
+            <div class="field"><label for="block_label">Reason</label><input id="block_label" type="text" maxlength="80" placeholder="Away for a wedding"></div>
+            <div class="row">
+              <div class="field"><label for="block_start">From</label><input id="block_start" type="date"></div>
+              <div class="field"><label for="block_end">To</label><input id="block_end" type="date"></div>
+            </div>
+            <button type="submit" class="add">Block these dates</button>
+          </form>
+          <ul class="rules" id="blockList"></ul>
+        </div>
+      </div>
+    </details>
+  </div>
+
+</main>
+
+<script>
+  var appts = [];
+  var rules = [];
+  var DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pd(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function shortDate(s) { var x = pd(s); return x.getDate() + ' ' + MON[x.getMonth()] + ' ' + x.getFullYear(); }
+  function longDate(s) { var x = pd(s); return DAY[x.getDay()] + ', ' + shortDate(s); }
+  function when(d) { return new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+  function todayStr() { var t = new Date(); return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }
+  function diffDays(s) { var t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((pd(s) - t) / 86400000); }
+  function rel(s) { var n = diffDays(s); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n < 0 ? Math.abs(n) + ' days ago' : 'In ' + n + ' days'; }
+  function say(text, good) { var m = document.getElementById('msg'); m.textContent = text; m.className = good ? 'good' : 'bad'; }
+  function waNumber(p) { var d = String(p).replace(/\D/g, ''); if (d.indexOf('0') === 0) d = '94' + d.slice(1); return d; }
+
+  // ---------- who is visiting? ----------
+  fetch('/me').then(function (r) { return r.json(); }).then(function (me) {
+    var who = document.getElementById('who');
+    if (me.loggedIn) {
+      who.textContent = '👤 ' + me.username + ' · ' + (me.role === 'admin' ? 'Admin' : 'Customer');
+      who.style.display = 'inline-block';
+    }
+    if (me.loggedIn && me.role === 'admin') {
+      document.getElementById('app').style.display = 'block';
+      load();
+      setInterval(load, 45000);
+    } else {
+      document.getElementById('denied').style.display = 'block';
+      if (me.loggedIn) document.getElementById('deniedText').textContent = 'You are logged in as ' + me.username + '. This page is only for the admin.';
+    }
+  }).catch(function () {
+    document.getElementById('denied').style.display = 'block';
+    document.getElementById('deniedText').textContent = 'Cannot reach the server. Is node server.js running?';
+  });
+
+  document.getElementById('logout').onclick = function () {
+    fetch('/logout', { method: 'POST' }).then(function () {
+      try { localStorage.removeItem('zm_user'); } catch (e) {}
+      window.location.href = 'index.html';
+    });
+  };
+
+  function load() {
+    return Promise.all([
+      fetch('/api/admin/appointments').then(function (r) { return r.json(); }),
+      fetch('/api/admin/calendar-rules').then(function (r) { return r.json(); })
+    ]).then(function (res) {
+      appts = Array.isArray(res[0]) ? res[0] : [];
+      rules = Array.isArray(res[1]) ? res[1] : [];
+      render();
+    });
+  }
+
+  function festivalOn(dateStr) {
+    for (var i = 0; i < rules.length; i++) {
+      if (rules[i].kind === 'festival' && rules[i].start_date <= dateStr && dateStr <= rules[i].end_date) return rules[i].label;
+    }
+    return null;
+  }
+
+  function byDate(a, b) { return a.appt_date < b.appt_date ? -1 : a.appt_date > b.appt_date ? 1 : a.slot - b.slot; }
+
+  function buttons(a) {
+    var b = '';
+    if (a.status === 'pending') b += '<button class="a-ok" data-act="confirm" data-id="' + a.id + '">✓ Confirm</button>';
+    if (a.status !== 'declined') b += '<button class="a-no" data-act="decline" data-id="' + a.id + '">' + (a.status === 'confirmed' ? '✕ Cancel' : '✕ Decline') + '</button>';
+    b += '<button class="a-wa" data-act="wa" data-id="' + a.id + '" title="WhatsApp">💬 WhatsApp</button>';
+    return b;
+  }
+
+  // ---------- show everything ----------
+  function render() {
+    var t = todayStr();
+    var waiting = appts.filter(function (a) { return a.status === 'pending' && a.appt_date >= t; }).sort(byDate);
+    var sure = appts.filter(function (a) { return a.status === 'confirmed' && a.appt_date >= t; }).sort(byDate);
+    var old = appts.filter(function (a) { return a.appt_date < t || a.status === 'declined'; })
+      .sort(function (a, b) { return a.appt_date < b.appt_date ? 1 : a.appt_date > b.appt_date ? -1 : 0; });
+
+    // 1. waiting
+    document.getElementById('waitCount').textContent = waiting.length;
+    document.getElementById('waitList').innerHTML = waiting.length
+      ? waiting.map(function (a) {
+          var f = festivalOn(a.appt_date);
+          return '<div class="req">' +
+            '<div class="when"><b>' + esc(longDate(a.appt_date)) + '</b><span>' + esc(rel(a.appt_date)) + ' · ' + esc(a.slot_label) + ' (' + esc(a.slot_time) + ')' + (f ? ' · 🎉 ' + esc(f) : '') + '</span></div>' +
+            '<div class="who2"><b>' + esc(a.customer_name) + '</b><br><a href="tel:' + esc(a.phone) + '">' + esc(a.phone) + '</a><small>Requested ' + esc(when(a.created_at)) + '</small></div>' +
+            '<div class="acts">' + buttons(a) + '</div></div>';
+        }).join('')
+      : '<div class="none">🎉 No requests are waiting.</div>';
+
+    // 2. confirmed schedule
+    document.getElementById('schedCount').textContent = sure.length;
+    document.getElementById('nextLine').innerHTML = sure.length
+      ? '<div class="next">Next appointment: <b>' + esc(longDate(sure[0].appt_date)) + '</b> (' + esc(rel(sure[0].appt_date)) + ') · ' + esc(sure[0].slot_label) + ' · <b>' + esc(sure[0].customer_name) + '</b></div>'
+      : '';
+    if (sure.length === 0) {
+      document.getElementById('schedule').innerHTML = '<div class="none">No confirmed appointments yet. When you confirm a request above, it appears here.</div>';
+    } else {
+      var html = '', last = '';
+      sure.forEach(function (a) {
+        if (a.appt_date !== last) {
+          if (last) html += '</div>';
+          last = a.appt_date;
+          var f = festivalOn(a.appt_date);
+          html += '<div class="day' + (a.appt_date === t ? ' today' : '') + '"><div class="dh"><span>' + esc(longDate(a.appt_date)) +
+            (f ? '<span class="pill fest">🎉 ' + esc(f) + '</span>' : '') + '</span><span class="rel">' + esc(rel(a.appt_date)) + '</span></div>';
+        }
+        html += '<div class="appt">' +
+          '<div class="slot"><b>' + esc(a.slot_label) + '</b><span>' + esc(a.slot_time) + '</span></div>' +
+          '<div class="nm"><b>' + esc(a.customer_name) + '</b><br><a href="tel:' + esc(a.phone) + '">' + esc(a.phone) + '</a></div>' +
+          '<div class="acts">' + buttons(a) + '</div></div>';
+      });
+      document.getElementById('schedule').innerHTML = html + '</div>';
+    }
+
+    // 3. history
+    document.getElementById('histCount').textContent = old.length;
+    document.getElementById('history').innerHTML = old.length
+      ? old.map(function (a) {
+          return '<div class="hrow"><div>' + esc(shortDate(a.appt_date)) + '<div class="muted">' + esc(a.slot_label) + '</div></div>' +
+            '<div><b>' + esc(a.customer_name) + '</b> · ' + esc(a.phone) + '</div>' +
+            '<span class="pill ' + a.status + '">' + (a.status === 'pending' ? 'Not answered' : a.status === 'confirmed' ? 'Done' : 'Declined') + '</span>' +
+            '<div class="acts"><button class="a-del" data-act="delete" data-id="' + a.id + '">Delete</button></div></div>';
+        }).join('')
+      : '<div class="none">Nothing here yet.</div>';
+
+    renderRules();
+  }
+
+  // ---------- buttons ----------
+  document.getElementById('app').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    var id = Number(b.getAttribute('data-id'));
+    var act = b.getAttribute('data-act');
+    var a = appts.filter(function (x) { return x.id === id; })[0];
+    if (!a) return;
+
+    if (act === 'wa') {
+      var text = a.status === 'confirmed'
+        ? 'Hello ' + a.customer_name + ' 🌿 Your henna appointment is confirmed for ' + longDate(a.appt_date) + ', ' + a.slot_label + ' (' + a.slot_time + '). I will contact you with further details. Thank you! Zuha, Zuhas Mehendi'
+        : a.status === 'declined'
+        ? 'Hello ' + a.customer_name + ' 🌿 Thank you for your request. Sorry, I am not able to take your appointment on ' + longDate(a.appt_date) + ' (' + a.slot_label + '). Please choose another day on our website or call me. Zuha, Zuhas Mehendi'
+        : 'Hello ' + a.customer_name + ' 🌿 This is Zuha from Zuhas Mehendi. Thank you for requesting a henna appointment on ' + longDate(a.appt_date) + ' (' + a.slot_label + ', ' + a.slot_time + '). I would like to discuss the details with you.';
+      window.open('https://wa.me/' + waNumber(a.phone) + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      return;
+    }
+    if (act === 'decline' && !confirm((a.status === 'confirmed' ? 'Cancel the confirmed appointment of ' : 'Decline the request of ') + a.customer_name + '? The slot will be free again.')) return;
+    if (act === 'delete' && !confirm('Delete this record permanently?')) return;
+
+    var req = act === 'delete'
+      ? fetch('/api/admin/appointments/' + id, { method: 'DELETE' })
+      : fetch('/api/admin/appointments/' + id + '/status', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: act }) });
+    req.then(function (r) { return r.json(); }).then(function (res) { say(res.message, res.ok); load(); });
+  });
+
+  // ---------- festival weeks and blocked dates ----------
+  function renderRules() {
+    function list(kind, el, empty) {
+      var items = rules.filter(function (r) { return r.kind === kind; });
+      document.getElementById(el).innerHTML = items.length
+        ? items.map(function (r) {
+            return '<li><span><b>' + esc(r.label) + '</b><br><span class="muted">' + esc(shortDate(r.start_date)) + (r.end_date !== r.start_date ? ' to ' + esc(shortDate(r.end_date)) : '') + '</span></span>' +
+                   '<button data-rule="' + r.id + '">Remove</button></li>';
+          }).join('')
+        : '<li><span class="muted">' + empty + '</span></li>';
+    }
+    list('festival', 'festList', 'No festival weeks added.');
+    list('blocked', 'blockList', 'No blocked dates.');
+  }
+
+  function addRule(kind, labelId, startId, endId) {
+    fetch('/api/admin/calendar-rules', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        kind: kind,
+        label: document.getElementById(labelId).value,
+        start_date: document.getElementById(startId).value,
+        end_date: document.getElementById(endId).value || document.getElementById(startId).value
+      })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      say(res.message, res.ok);
+      if (res.ok) { [labelId, startId, endId].forEach(function (i) { document.getElementById(i).value = ''; }); load(); }
+    });
+  }
+  document.getElementById('festForm').addEventListener('submit', function (e) { e.preventDefault(); addRule('festival', 'fest_label', 'fest_start', 'fest_end'); });
+  document.getElementById('blockForm').addEventListener('submit', function (e) { e.preventDefault(); addRule('blocked', 'block_label', 'block_start', 'block_end'); });
+
+  document.querySelector('.two').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rule]');
+    if (!b || !confirm('Remove this?')) return;
+    fetch('/api/admin/calendar-rules/' + b.getAttribute('data-rule'), { method: 'DELETE' })
+      .then(function (r) { return r.json(); }).then(function (res) { say(res.message, res.ok); load(); });
+  });
+</script>
+
+</body>
+</html>

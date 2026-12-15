@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register | Zuhas Mehendi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --green-dark: #0b3025;
+    --green: #14513c;
+    --gold: #d4a84b;
+    --gold-light: #f3dfa2;
+    --cream: #fbf6ea;
+    --ink: #1f2a24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* ---------- LEFT: IMAGE PANEL ---------- */
+  .visual {
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(11,48,37,0.35), rgba(11,48,37,0.9)),
+      url('images/mehendi-hero.png') center / cover no-repeat;
+    background-color: var(--green-dark);
+    color: #fff;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 50px 46px;
+    min-height: 100vh;
+  }
+  .visual .brand {
+    position: absolute; top: 30px; left: 40px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.7rem; color: var(--gold-light); text-decoration: none;
+  }
+  .visual .brand span { color: var(--gold); }
+  .visual h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.15;
+    color: var(--gold-light); margin-bottom: 14px;
+  }
+  .visual p { font-weight: 300; max-width: 420px; color: #e6efe6; }
+  .perks { list-style: none; margin-top: 22px; }
+  .perks li { padding: 5px 0; font-size: 0.93rem; color: #f0f5ee; }
+  .perks li::before { content: "✦ "; color: var(--gold); }
+
+  /* ---------- RIGHT: FORM PANEL ---------- */
+  .panel {
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 28px;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(212,168,75,0.18), transparent 40%),
+      var(--cream);
+  }
+  .box { width: 100%; max-width: 430px; animation: rise 0.8s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+  .back { display: inline-block; margin-bottom: 22px; font-size: 0.9rem; color: var(--green); text-decoration: none; border-bottom: 1.5px solid var(--gold); }
+  .box h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.2rem; color: var(--green); margin-bottom: 6px;
+  }
+  .box .sub { color: #5a6a60; font-size: 0.93rem; margin-bottom: 26px; }
+
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block; font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--green); margin-bottom: 6px; font-weight: 500;
+  }
+  .field input {
+    width: 100%; padding: 14px 16px; font-size: 1rem; font-family: inherit;
+    background: #fff; color: var(--ink);
+    border: 1.5px solid #e3d9bf; border-radius: 14px; outline: none; transition: 0.3s;
+  }
+  .field input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,168,75,0.25); }
+
+  /* Password box with the eye icon kept inside it */
+  .pw { position: relative; }
+  .pw input { padding-right: 50px; }
+  .eye {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    background: none; border: 0; cursor: pointer; font-size: 1.15rem; line-height: 1;
+  }
+  .hint { font-size: 0.78rem; color: #7a877e; margin-top: 4px; }
+
+  .submit {
+    width: 100%; margin-top: 8px; padding: 14px; border: 0; cursor: pointer;
+    border-radius: 40px; font-size: 1rem; font-weight: 500; font-family: inherit;
+    color: #fff;
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    border-bottom: 3px solid var(--gold);
+    transition: 0.3s;
+  }
+  .submit:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(11,48,37,0.35); }
+  .submit:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+  #msg { min-height: 24px; margin-top: 16px; font-size: 0.93rem; }
+  #msg.good { color: #1b7a4b; }
+  #msg.bad  { color: #b3261e; }
+
+  .alt { margin-top: 16px; font-size: 0.9rem; color: #5a6a60; }
+  .alt a { color: var(--green); font-weight: 500; text-decoration: none; border-bottom: 1.5px solid var(--gold); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px) {
+    body { grid-template-columns: 1fr; }
+    .visual { min-height: 260px; padding: 28px 24px; justify-content: flex-end; }
+    .visual .brand { top: 18px; left: 22px; font-size: 1.4rem; }
+    .visual p, .perks { display: none; }
+    .visual h2 { font-size: 1.6rem; margin-bottom: 0; }
+    .panel { padding: 30px 20px 50px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .box { animation: none; } }
+</style>
+</head>
+
+<body>
+
+<!-- LEFT SIDE -->
+<div class="visual">
+  <a href="index.html" class="brand">Zuhas <span>Mehendi</span></a>
+  <h2>Join the Zuhas Mehendi family</h2>
+  <p>Create your free account and start your henna journey today.</p>
+  <ul class="perks">
+    <li>Book mehendi appointments</li>
+    <li>Join classes in January and July</li>
+    <li>Order natural henna products</li>
+  </ul>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="panel">
+  <div class="box">
+    <a href="index.html" class="back">← Back to Home</a>
+    <h1>Create Account</h1>
+    <p class="sub">It only takes a minute. Fill in your details below.</p>
+
+    <form id="signupForm">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" type="text" placeholder="Choose a username" autocomplete="username" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw">
+          <input id="password" type="password" placeholder="Exactly 6 characters" maxlength="6" minlength="6" autocomplete="new-password" required>
+          <button type="button" class="eye" id="eye" aria-label="Show password">👁</button>
+        </div>
+        <div class="hint">Your password must be exactly 6 characters.</div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" type="tel" placeholder="07XXXXXXXX" autocomplete="tel" required>
+      </div>
+
+      <button type="submit" class="submit" id="btn">Register</button>
+    </form>
+
+    <p id="msg"></p>
+    <p class="alt">Already have an account? <a href="login.html">Login</a></p>
+  </div>
+</div>
+
+<script>
+  var msg = document.getElementById('msg');
+  var btn = document.getElementById('btn');
+  var pass = document.getElementById('password');
+
+  // show / hide password
+  document.getElementById('eye').onclick = function () {
+    pass.type = pass.type === 'password' ? 'text' : 'password';
+  };
+
+  document.getElementById('signupForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    msg.className = '';
+
+    if (pass.value.length !== 6) {
+      msg.textContent = 'Password must be exactly 6 characters.';
+      msg.className = 'bad';
+      return;
+    }
+
+    msg.textContent = 'Creating your account…';
+    btn.disabled = true;
+
+    var data = {
+      username: document.getElementById('username').value.trim(),
+      password: pass.value,
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim()
+    };
+
+    try {
+      var res = await fetch('/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      var result = await res.json();
+      msg.textContent = result.message;
+      msg.className = result.ok ? 'good' : 'bad';
+
+      if (result.ok) {
+        setTimeout(function () { window.location.href = 'login.html'; }, 1600);
+      } else {
+        btn.disabled = false;
+      }
+    } catch (err) {
+      msg.textContent = 'Cannot reach the server. Is "node server.js" running?';
+      msg.className = 'bad';
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>

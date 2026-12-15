@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin: Classes | Zuhas Mehendi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --night: #0b3025;
+    --emerald: #14513c;
+    --gold: #d4a84b;
+    --gold-dark: #b98a2c;
+    --gold-light: #f3dfa2;
+    --bg: #f1ede0;
+    --sand: #f7f0dc;
+    --ink: #22302a;
+    --danger: #b3261e;
+    --good: #1b7a4b;
+    --wa: #1da851;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Poppins', Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+
+  header { background: var(--night); border-bottom: 3px solid var(--gold); }
+  .top { max-width: 1400px; margin: 0 auto; padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .top h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--gold-light); }
+  .top h1 span { color: var(--gold); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin-left: 10px; font-family: 'Poppins', sans-serif; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .top nav a, .top nav button { color: var(--gold-light); text-decoration: none; font-family: inherit; font-size: 0.88rem; background: none; padding: 7px 16px; border: 1px solid rgba(243,223,162,0.5); border-radius: 30px; cursor: pointer; transition: 0.3s; }
+  .top nav a:hover, .top nav button:hover { background: var(--gold); color: var(--night); }
+  .top nav a.on { background: var(--gold); color: var(--night); font-weight: 600; }
+  .who { display: none; font-size: 0.85rem; font-weight: 500; padding: 7px 16px; border-radius: 30px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--night); }
+
+  main { max-width: 1400px; margin: 0 auto; padding: 26px 22px 60px; }
+  .denied { max-width: 520px; margin: 60px auto; background: #fff; border-radius: 22px; padding: 40px 30px; text-align: center; border-top: 5px solid var(--gold); box-shadow: 0 14px 40px rgba(0,0,0,0.12); }
+  .denied h2 { font-family: 'Playfair Display', serif; color: var(--emerald); font-size: 1.8rem; margin-bottom: 10px; }
+  .denied p { color: #5b6a60; margin-bottom: 20px; }
+  .btn-go { display: inline-block; text-decoration: none; padding: 12px 26px; border-radius: 30px; background: linear-gradient(135deg, var(--emerald), var(--night)); color: var(--gold-light); border-bottom: 3px solid var(--gold); }
+
+  .panel { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 8px 26px rgba(11,48,37,0.08); border-top: 5px solid var(--gold); margin-bottom: 24px; }
+  .panel h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.45rem; color: var(--emerald); }
+  .panel .hint { font-size: 0.82rem; color: #6c7a70; margin: 2px 0 16px; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .count { background: var(--gold); color: var(--night); border-radius: 20px; padding: 1px 11px; font-size: 0.85rem; font-weight: 600; margin-left: 6px; font-family: 'Poppins', sans-serif; }
+  .ghost { border: 1.5px solid var(--gold); background: #fff; color: var(--emerald); border-radius: 30px; padding: 8px 18px; font-family: inherit; font-size: 0.85rem; cursor: pointer; }
+  .ghost:hover { background: var(--sand); }
+  #msg { min-height: 22px; font-size: 0.9rem; text-align: center; margin-bottom: 14px; }
+  #msg.good { color: var(--good); }
+  #msg.bad { color: var(--danger); }
+
+  .two { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; align-items: start; }
+  .field { margin-bottom: 12px; }
+  .field label.t { display: block; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--emerald); font-weight: 500; margin-bottom: 5px; }
+  .field input[type=date], .field input[type=number], .field select {
+    width: 100%; padding: 11px 13px; font-family: inherit; font-size: 0.95rem; color: var(--ink);
+    border: 1.5px solid #e3d9bf; border-radius: 12px; background: #fffdf7; outline: none;
+  }
+  .field input:focus, .field select:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,168,75,0.22); }
+  .days { display: flex; flex-wrap: wrap; gap: 8px; }
+  .days label { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1.5px solid #e3d9bf; border-radius: 30px; background: #fffdf7; font-size: 0.86rem; cursor: pointer; }
+  .days input { accent-color: var(--emerald); }
+  .days label:has(input:checked) { background: var(--emerald); color: var(--gold-light); border-color: var(--emerald); }
+  .btn { padding: 12px 22px; border: 0; border-radius: 30px; font-family: inherit; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: 0.25s; }
+  .btn-main { width: 100%; background: linear-gradient(135deg, var(--emerald), var(--night)); color: var(--gold-light); border-bottom: 3px solid var(--gold); }
+  .btn-main:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(11,48,37,0.3); }
+
+  .fee { display: grid; grid-template-columns: 1fr 120px 120px auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px dashed #e3d9bf; }
+  .fee b { color: var(--emerald); font-size: 0.9rem; }
+  .fee small { display: block; color: #6c7a70; font-size: 0.74rem; font-weight: 400; }
+  .fee input { padding: 9px 10px; font-family: inherit; font-size: 0.9rem; border: 1.5px solid #e3d9bf; border-radius: 10px; background: #fffdf7; width: 100%; }
+  .fee .save { border: 0; border-radius: 20px; padding: 8px 16px; background: var(--emerald); color: var(--gold-light); font-family: inherit; font-size: 0.82rem; cursor: pointer; }
+  .fee .lab { font-size: 0.66rem; letter-spacing: 1px; text-transform: uppercase; color: #6c7a70; display: block; }
+
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 820px; }
+  th { text-align: left; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: var(--emerald); padding: 9px 10px; border-bottom: 2px solid var(--gold); white-space: nowrap; }
+  td { padding: 11px 10px; border-bottom: 1px solid #efe7d2; font-size: 0.87rem; vertical-align: middle; }
+  tr.sel td { background: #fff8e3; }
+  .cname { font-weight: 600; color: var(--emerald); }
+  .muted { color: #6c7a70; font-size: 0.78rem; }
+  .bar { height: 8px; background: #e7e1cc; border-radius: 6px; overflow: hidden; width: 110px; margin-top: 4px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-dark)); }
+  .bar.full i { background: var(--danger); }
+  .pill { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+  .pill.upcoming { background: #dcebf9; color: #1c5d99; }
+  .pill.running { background: #e1f4e8; color: var(--good); }
+  .pill.finished { background: #eee9d8; color: #6c7a70; }
+  .pill.pending { background: #fdeed8; color: #b8650b; }
+  .pill.paid { background: #e1f4e8; color: var(--good); }
+  .acts { white-space: nowrap; }
+  .acts button { border: 0; border-radius: 20px; padding: 7px 14px; font-family: inherit; font-size: 0.8rem; font-weight: 500; cursor: pointer; margin: 2px 3px 2px 0; transition: 0.2s; }
+  .acts button:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.18); }
+  .a-view { background: var(--emerald); color: var(--gold-light); }
+  .a-del { background: var(--danger); color: #fff; }
+  .a-paid { background: var(--good); color: #fff; }
+  .a-pend { background: #e0912b; color: #fff; }
+  .a-wa { background: var(--wa); color: #fff; }
+  .none { text-align: center; padding: 34px 10px; color: #6c7a70; font-size: 0.9rem; }
+  label.check { font-size: 0.85rem; color: var(--emerald); display: flex; align-items: center; gap: 7px; cursor: pointer; }
+
+  .more td { background: #fffaf0; font-size: 0.82rem; color: #3f4d45; }
+  .more dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px 18px; }
+  .more dt { font-size: 0.66rem; letter-spacing: 1px; text-transform: uppercase; color: #6c7a70; }
+  .more dd { margin-bottom: 4px; }
+  .link { background: none; border: 0; color: var(--emerald); font-family: inherit; font-size: 0.78rem; cursor: pointer; text-decoration: underline; }
+
+  @media (max-width: 960px) { .two { grid-template-columns: 1fr; } .fee { grid-template-columns: 1fr 1fr; } .fee > div:first-child { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { main { padding: 18px 12px 50px; } .panel { padding: 16px; } .top h1 span { display: block; margin: 2px 0 0; } }
+
+  @media print {
+    header, #topArea, #batchPanel, .noprint, .denied, #msg { display: none !important; }
+    body { background: #fff; }
+    .panel { box-shadow: none; border: 0; padding: 0; }
+    table { min-width: 0; font-size: 11px; }
+    .acts, th:last-child { display: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <h1>Zuhas Mehendi <span>Admin Panel</span></h1>
+    <nav>
+      <span class="who" id="who"></span>
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="admin-orders.html">Orders</a>
+      <a href="admin.html">Products</a>
+      <a href="admin-classes.html" class="on">Classes</a>
+      <a href="admin-appointments.html">Appointments</a>
+      <a href="index.html">Home</a>
+      <button id="logout">Logout</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="denied" id="denied" style="display:none">
+    <h2>Admin only</h2>
+    <p id="deniedText">Please log in with the admin account to manage classes.</p>
+    <a href="login.html" class="btn-go">Go to Login</a>
+  </section>
+
+  <div id="app" style="display:none">
+    <p id="msg"></p>
+
+    <div id="topArea" class="two">
+      <!-- add a batch -->
+      <section class="panel">
+        <h2>Add a batch</h2>
+        <p class="hint">Students will see it on the Classes page. Each batch has 10 seats.</p>
+        <form id="batchForm">
+          <div class="field"><label class="t" for="b_course">Course</label><select id="b_course"></select></div>
+          <div class="field"><label class="t" for="b_date">Start date</label><input id="b_date" type="date"></div>
+          <div class="field"><label class="t" for="b_time">Class time (2 hours)</label>
+            <select id="b_time"><option value="morning">Morning 9:30 am</option><option value="night">Night 9:30 pm</option></select></div>
+          <div class="field"><label class="t">Class days</label>
+            <div class="days" id="b_days">
+              <label><input type="checkbox" value="1"> Mon</label><label><input type="checkbox" value="2"> Tue</label>
+              <label><input type="checkbox" value="3"> Wed</label><label><input type="checkbox" value="4"> Thu</label>
+              <label><input type="checkbox" value="5"> Fri</label><label><input type="checkbox" value="6"> Sat</label>
+              <label><input type="checkbox" value="0"> Sun</label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-main">Add batch</button>
+        </form>
+      </section>
+
+      <!-- fees -->
+      <section class="panel">
+        <h2>Course fees</h2>
+        <p class="hint">The fees shown to students on the Classes page.</p>
+        <div id="fees"></div>
+      </section>
+    </div>
+
+    <!-- batches -->
+    <section class="panel" id="batchPanel">
+      <div class="head">
+        <div><h2>Batches <span class="count" id="batchCount">0</span></h2>
+          <p class="hint">Press “Students” to see who registered. Removing a batch also removes its students.</p></div>
+        <label class="check"><input type="checkbox" id="showFinished"> Show finished batches</label>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Course</th><th>Starts</th><th>Ends</th><th>Time and days</th><th>Seats</th><th>Paid</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="batchRows"></tbody>
+      </table></div>
+    </section>
+
+    <!-- students of the chosen batch -->
+    <section class="panel" id="studentPanel" style="display:none">
+      <div class="head">
+        <div><h2 id="studentTitle">Students</h2><p class="hint" id="studentSub"></p></div>
+        <button class="ghost noprint" id="printBtn">🖨 Print class list</button>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>#</th><th>Student</th><th>Contact</th><th>Registered</th><th>Admission</th><th>Actions</th></tr></thead>
+        <tbody id="studentRows"></tbody>
+      </table></div>
+    </section>
+  </div>
+
+</main>
+
+<script>
+  var data = { courses: [], batches: [], seats: 10 };
+  var students = [];
+  var selBatch = null;
+  var TIME_NAME = { morning: 'Morning 9:30 am', night: 'Night 9:30 pm' };
+  var DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function money(n) { return 'Rs ' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 }); }
+  function pd(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function shortDate(s) { var x = pd(s); return x.getDate() + ' ' + MON[x.getMonth()] + ' ' + x.getFullYear(); }
+  function longDate(s) { var x = pd(s); return DAY[x.getDay()] + ', ' + shortDate(s); }
+  function when(d) { return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function say(text, good) { var m = document.getElementById('msg'); m.textContent = text; m.className = good ? 'good' : 'bad'; }
+  function waNumber(p) { var d = String(p).replace(/\D/g, ''); if (d.indexOf('0') === 0) d = '94' + d.slice(1); return d; }
+  function findBatch(id) { return data.batches.filter(function (b) { return b.id === id; })[0]; }
+  function findCourse(id) { return data.courses.filter(function (c) { return c.id === id; })[0]; }
+
+  // ---------- who is visiting? ----------
+  fetch('/me').then(function (r) { return r.json(); }).then(function (me) {
+    var who = document.getElementById('who');
+    if (me.loggedIn) {
+      who.textContent = '👤 ' + me.username + ' · ' + (me.role === 'admin' ? 'Admin' : 'Customer');
+      who.style.display = 'inline-block';
+    }
+    if (me.loggedIn && me.role === 'admin') {
+      document.getElementById('app').style.display = 'block';
+      var t = new Date();
+      document.getElementById('b_date').min = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+      load();
+    } else {
+      document.getElementById('denied').style.display = 'block';
+      if (me.loggedIn) document.getElementById('deniedText').textContent = 'You are logged in as ' + me.username + '. This page is only for the admin.';
+    }
+  }).catch(function () {
+    document.getElementById('denied').style.display = 'block';
+    document.getElementById('deniedText').textContent = 'Cannot reach the server. Is node server.js running?';
+  });
+
+  document.getElementById('logout').onclick = function () {
+    fetch('/logout', { method: 'POST' }).then(function () {
+      try { localStorage.removeItem('zm_user'); } catch (e) {}
+      window.location.href = 'index.html';
+    });
+  };
+  document.getElementById('printBtn').onclick = function () { window.print(); };
+
+  // ---------- load ----------
+  function load() {
+    return fetch('/api/admin/classes').then(function (r) { return r.json(); }).then(function (d) {
+      data = d;
+      renderForm();
+      renderFees();
+      renderBatches();
+      if (selBatch && findBatch(selBatch)) loadStudents(selBatch);
+      else { selBatch = null; document.getElementById('studentPanel').style.display = 'none'; }
+    });
+  }
+
+  function renderForm() {
+    var sel = document.getElementById('b_course');
+    var keep = sel.value;
+    sel.innerHTML = data.courses.map(function (c) { return '<option value="' + c.id + '">' + esc(c.name) + '</option>'; }).join('');
+    if (keep) sel.value = keep;
+  }
+
+  function renderFees() {
+    document.getElementById('fees').innerHTML = data.courses.map(function (c) {
+      return '<div class="fee" data-c="' + c.id + '"><div><b>' + esc(c.name) + '</b><small>' + c.months + ' months</small></div>' +
+        '<div><span class="lab">Monthly fee</span><input type="number" class="f-month" min="1" value="' + c.monthly_fee + '"></div>' +
+        '<div><span class="lab">Admission fee</span><input type="number" class="f-adm" min="0" value="' + c.admission_fee + '"></div>' +
+        '<button class="save" data-save="' + c.id + '">Save</button></div>';
+    }).join('');
+  }
+  document.getElementById('fees').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-save]');
+    if (!b) return;
+    var row = b.closest('.fee');
+    fetch('/api/admin/courses/' + b.getAttribute('data-save'), {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ monthly_fee: row.querySelector('.f-month').value, admission_fee: row.querySelector('.f-adm').value })
+    }).then(function (r) { return r.json(); }).then(function (res) { say(res.message, res.ok); if (res.ok) load(); });
+  });
+
+  // ---------- add a batch ----------
+  document.getElementById('batchForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var days = [];
+    document.querySelectorAll('#b_days input:checked').forEach(function (i) { days.push(Number(i.value)); });
+    fetch('/api/admin/batches', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        course_id: document.getElementById('b_course').value,
+        start_date: document.getElementById('b_date').value,
+        time_slot: document.getElementById('b_time').value,
+        days: days
+      })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      say(res.message, res.ok);
+      if (res.ok) {
+        document.getElementById('b_date').value = '';
+        document.querySelectorAll('#b_days input').forEach(function (i) { i.checked = false; });
+        load();
+      }
+    });
+  });
+
+  // ---------- batches ----------
+  document.getElementById('showFinished').addEventListener('change', renderBatches);
+
+  function renderBatches() {
+    var showAll = document.getElementById('showFinished').checked;
+    var list = data.batches.filter(function (b) { return showAll || b.state !== 'finished'; });
+    document.getElementById('batchCount').textContent = list.length;
+    var body = document.getElementById('batchRows');
+    if (list.length === 0) {
+      body.innerHTML = '<tr><td colspan="8" class="none">No batches yet. Add your first batch using the form above.</td></tr>';
+      return;
+    }
+    var label = { upcoming: 'Upcoming', running: 'Running', finished: 'Finished' };
+    body.innerHTML = list.map(function (b) {
+      var pct = Math.round(b.taken / b.seats * 100);
+      var days = b.days.map(function (n) { return DAY[n]; }).join(' · ');
+      return '<tr class="' + (selBatch === b.id ? 'sel' : '') + '">' +
+        '<td><div class="cname">' + esc(b.course_name) + '</div></td>' +
+        '<td>' + esc(shortDate(b.start_date)) + '</td><td>' + esc(shortDate(b.end_date)) + '</td>' +
+        '<td>' + esc(b.time_label) + '<div class="muted">' + esc(days) + '</div></td>' +
+        '<td><b>' + b.taken + ' / ' + b.seats + '</b>' + (b.taken >= b.seats ? ' <span class="muted">full</span>' : '') +
+          '<div class="bar' + (b.taken >= b.seats ? ' full' : '') + '"><i style="width:' + pct + '%"></i></div></td>' +
+        '<td>' + b.paid + ' paid<div class="muted">' + (b.taken - b.paid) + ' pending</div></td>' +
+        '<td><span class="pill ' + b.state + '">' + label[b.state] + '</span></td>' +
+        '<td class="acts"><button class="a-view" data-view="' + b.id + '">Students</button><button class="a-del" data-delb="' + b.id + '">Remove</button></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  document.getElementById('batchRows').addEventListener('click', function (e) {
+    var v = e.target.closest('[data-view]');
+    if (v) { selBatch = Number(v.getAttribute('data-view')); renderBatches(); loadStudents(selBatch); return; }
+    var del = e.target.closest('[data-delb]');
+    if (!del) return;
+    var b = findBatch(Number(del.getAttribute('data-delb')));
+    if (!b) return;
+    var warn = b.taken > 0 ? '\n\n' + b.taken + ' registered student(s) will also be removed.' : '';
+    if (!confirm('Remove the ' + b.course_name + ' batch that starts on ' + shortDate(b.start_date) + '?' + warn)) return;
+    fetch('/api/admin/batches/' + b.id, { method: 'DELETE' }).then(function (r) { return r.json(); }).then(function (res) {
+      say(res.message, res.ok);
+      if (selBatch === b.id) selBatch = null;
+      load();
+    });
+  });
+
+  // ---------- students ----------
+  function loadStudents(id) {
+    fetch('/api/admin/batches/' + id + '/students').then(function (r) { return r.json(); }).then(function (list) {
+      students = Array.isArray(list) ? list : [];
+      renderStudents();
+    });
+  }
+
+  function renderStudents() {
+    var b = findBatch(selBatch);
+    var panel = document.getElementById('studentPanel');
+    if (!b) { panel.style.display = 'none'; return; }
+    panel.style.display = 'block';
+    var paid = students.filter(function (s) { return s.status === 'paid'; }).length;
+    document.getElementById('studentTitle').textContent = b.course_name + ' · ' + shortDate(b.start_date) + ' · ' + b.time_label;
+    document.getElementById('studentSub').textContent =
+      students.length + ' of ' + b.seats + ' seats taken · ' + paid + ' paid · ' + (students.length - paid) + ' pending · ' + (b.seats - students.length) + ' seats free';
+
+    var body = document.getElementById('studentRows');
+    if (students.length === 0) {
+      body.innerHTML = '<tr><td colspan="6" class="none">No students have registered for this batch yet.</td></tr>';
+      return;
+    }
+    body.innerHTML = students.map(function (s, i) {
+      return '<tr>' +
+        '<td>' + (i + 1) + '</td>' +
+        '<td><div class="cname">' + esc(s.full_name) + '</div><div class="muted">' + esc(s.city) + ', ' + esc(s.district) + '</div>' +
+          '<button class="link noprint" data-more="' + s.id + '">View all details</button></td>' +
+        '<td>📞 ' + esc(s.contact_no) + '<div class="muted">WhatsApp ' + esc(s.whatsapp_no) + '</div><div class="muted">Guardian ' + esc(s.guardian_no) + '</div></td>' +
+        '<td>' + esc(when(s.created_at)) + '</td>' +
+        '<td><span class="pill ' + s.status + '">' + (s.status === 'paid' ? 'Paid' : 'Pending') + '</span>' +
+          (s.paid_at ? '<div class="muted">' + esc(when(s.paid_at)) + '</div>' : '') + '</td>' +
+        '<td class="acts">' +
+          (s.status === 'pending' ? '<button class="a-paid" data-st="paid" data-id="' + s.id + '">✓ Paid</button>' : '<button class="a-pend" data-st="pending" data-id="' + s.id + '">⏳ Pending</button>') +
+          '<button class="a-wa" data-wa="' + s.id + '">💬</button>' +
+          '<button class="a-del" data-rm="' + s.id + '">Remove</button></td>' +
+      '</tr>' +
+      '<tr class="more" id="more-' + s.id + '" style="display:none"><td></td><td colspan="5"><dl>' +
+        '<div><dt>Address</dt><dd>' + esc(s.address) + '</dd></div>' +
+        '<div><dt>Age · Date of birth</dt><dd>' + s.age + ' · ' + esc(shortDate(s.date_of_birth)) + '</dd></div>' +
+        '<div><dt>Marital status</dt><dd>' + esc(s.marital_status) + '</dd></div>' +
+        '<div><dt>Education</dt><dd>' + esc(s.education) + '</dd></div>' +
+        '<div><dt>School / college</dt><dd>' + esc(s.school || '-') + '</dd></div>' +
+        '<div><dt>Occupation</dt><dd>' + esc(s.occupation || '-') + '</dd></div>' +
+        '<div><dt>Specific requests</dt><dd>' + esc(s.requests || '-') + '</dd></div>' +
+      '</dl></td></tr>';
+    }).join('');
+  }
+
+  document.getElementById('studentRows').addEventListener('click', function (e) {
+    var more = e.target.closest('[data-more]');
+    if (more) { var r = document.getElementById('more-' + more.getAttribute('data-more')); r.style.display = r.style.display === 'none' ? 'table-row' : 'none'; return; }
+
+    var st = e.target.closest('[data-st]');
+    if (st) {
+      fetch('/api/admin/students/' + st.getAttribute('data-id') + '/status', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: st.getAttribute('data-st') })
+      }).then(function (r) { return r.json(); }).then(function (res) { say(res.message, res.ok); load(); });
+      return;
+    }
+
+    var wa = e.target.closest('[data-wa]');
+    if (wa) {
+      var s = students.filter(function (x) { return x.id === Number(wa.getAttribute('data-wa')); })[0];
+      var b = findBatch(selBatch);
+      var c = b ? findCourse(b.course_id) : null;
+      var text = s.status === 'paid'
+        ? 'Hello ' + s.full_name + ' 🌿 We have received your admission payment. Your seat in ' + b.course_name + ' (starting ' + longDate(b.start_date) + ', ' + b.time_label + ') is confirmed. We will contact you with more details before the batch starts. Thank you! Zuhas Mehendi'
+        : 'Hello ' + s.full_name + ' 🌿 You registered for ' + b.course_name + ' (starting ' + longDate(b.start_date) + ', ' + b.time_label + '). Please pay the admission fee' + (c ? ' of ' + money(c.admission_fee) : '') + ' to confirm your seat and WhatsApp the receipt to us. Thank you! Zuhas Mehendi';
+      window.open('https://wa.me/' + waNumber(s.whatsapp_no) + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      return;
+    }
+
+    var rm = e.target.closest('[data-rm]');
+    if (rm) {
+      var stu = students.filter(function (x) { return x.id === Number(rm.getAttribute('data-rm')); })[0];
+      if (!stu || !confirm('Remove ' + stu.full_name + ' from this batch? Their seat will be free again on the Classes page.')) return;
+      fetch('/api/admin/students/' + stu.id, { method: 'DELETE' }).then(function (r) { return r.json(); }).then(function (res) { say(res.message, res.ok); load(); });
+    }
+  });
+</script>
+
+</body>
+</html>

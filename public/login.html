@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Login | Zuhas Mehendi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --gold: #d4a84b;
+    --gold-light: #f3dfa2;
+    --night: #0a1f18;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--night); }
+  body { min-height: 100vh; font-family: 'Poppins', Arial, sans-serif; color: #fff; display: flex; align-items: center; justify-content: center; padding: 24px; font-size: 16px; }
+  img { max-width: 100%; display: block; }
+
+  /* ---------- WATERMARK: two bride images merged ---------- */
+  .watermark { position: fixed; inset: 0; z-index: -1; display: flex; background: var(--night); }
+  .watermark div { flex: 1; background-size: cover; background-position: center top; background-repeat: no-repeat; opacity: 0.45; }
+  .watermark .left { background-image: url('images/bride.png'); -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%); mask-image: linear-gradient(to right, #000 55%, transparent 100%); }
+  .watermark .right { background-image: url('images/bride1.png'); -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%); mask-image: linear-gradient(to left, #000 55%, transparent 100%); }
+  .watermark::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(10,31,24,0.15), rgba(10,31,24,0.78) 85%), linear-gradient(180deg, rgba(10,31,24,0.35), rgba(10,31,24,0.55)); }
+
+  .back { position: fixed; top: 20px; left: 22px; z-index: 5; color: var(--gold-light); text-decoration: none; font-size: 0.95rem; padding: 8px 16px; border: 1px solid rgba(243,223,162,0.5); border-radius: 30px; backdrop-filter: blur(6px); transition: 0.3s; }
+  .back:hover { background: var(--gold); color: var(--night); }
+
+  /* ---------- PICTURE + FORM ---------- */
+  .shell { width: 100%; max-width: 920px; display: grid; grid-template-columns: 0.95fr 1.05fr; border-radius: 30px; overflow: hidden; border: 1px solid rgba(243,223,162,0.55); box-shadow: 0 30px 70px rgba(0,0,0,0.55); animation: rise 0.8s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  .photo { position: relative; min-height: 520px; background: linear-gradient(160deg, #14513c, #0b3025); }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,31,24,0.88), rgba(10,31,24,0.05) 65%); }
+  .photo .cap { position: absolute; z-index: 2; left: 28px; right: 28px; bottom: 28px; }
+  .photo .cap small { color: var(--gold); letter-spacing: 4px; text-transform: uppercase; font-size: 0.78rem; }
+  .photo .cap h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 2.3rem; color: var(--gold-light); line-height: 1.1; margin: 6px 0 4px; }
+  .photo .cap p { font-weight: 300; font-size: 0.97rem; color: #e9efe9; }
+
+  .card { padding: 42px 38px 34px; background: rgba(255,255,255,0.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); text-align: center; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+  .crest { width: 66px; height: 66px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; font-size: 1.9rem; color: var(--night); background: linear-gradient(135deg, var(--gold-light), var(--gold)); box-shadow: 0 0 0 6px rgba(212,168,75,0.25); }
+  h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 2.2rem; color: var(--gold-light); margin-bottom: 6px; }
+  .sub { font-weight: 300; font-size: 0.97rem; color: #eef3ee; margin-bottom: 26px; }
+
+  .field { margin-bottom: 16px; text-align: left; }
+  .field label { display: block; font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 6px; }
+  .field input { width: 100%; padding: 14px 16px; font-size: 1rem; font-family: inherit; border: 1.5px solid transparent; border-radius: 14px; background: rgba(255,255,255,0.93); color: #1b2a24; outline: none; transition: 0.3s; }
+  .field input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,168,75,0.3); }
+  .pw { position: relative; }
+  .pw input { padding-right: 50px; }
+  .eye { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: 0; cursor: pointer; font-size: 1.15rem; line-height: 1; }
+
+  .submit { width: 100%; margin-top: 10px; padding: 15px; border: 0; cursor: pointer; border-radius: 40px; font-size: 1.05rem; font-weight: 600; font-family: inherit; color: var(--night); background: linear-gradient(135deg, var(--gold-light), var(--gold) 60%, #b98a2c); transition: 0.3s; }
+  .submit:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0,0,0,0.4); }
+  .submit:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+  #msg { min-height: 24px; margin-top: 16px; font-size: 0.95rem; }
+  #msg.good { color: #b9f6ca; }
+  #msg.bad  { color: #ffd0d0; }
+
+  @media (max-width: 760px) {
+    .shell { grid-template-columns: 1fr; max-width: 480px; }
+    .photo { min-height: 190px; }
+    .photo .cap h2 { font-size: 1.8rem; }
+    .photo .cap p { display: none; }
+    .card { padding: 30px 22px 28px; }
+    .back { top: 12px; left: 12px; }
+    .watermark { flex-direction: column; }
+    .watermark .left { -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
+    .watermark .right { -webkit-mask-image: linear-gradient(to top, #000 55%, transparent 100%); mask-image: linear-gradient(to top, #000 55%, transparent 100%); }
+  }
+  @media (prefers-reduced-motion: reduce) { .shell { animation: none; } }
+</style>
+</head>
+
+<body>
+
+<div class="watermark">
+  <div class="left"></div>
+  <div class="right"></div>
+</div>
+
+<a href="index.html" class="back">← Home</a>
+
+<div class="shell">
+  <div class="photo">
+    <img src="images/Screenshot%202026-10-22%20072322.png" alt="" onerror="this.remove()">
+    <div class="cap">
+      <small>Zuhas Mehendi</small>
+      <h2>Welcome back</h2>
+      <p>Manage orders, classes and appointments in one place.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="crest">✿</div>
+    <h1>Admin Login</h1>
+    <p class="sub">Sign in to manage your shop, classes and appointments.</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" type="text" placeholder="Enter your username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw">
+          <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button type="button" class="eye" id="eye" aria-label="Show password">👁</button>
+        </div>
+      </div>
+      <button type="submit" class="submit" id="btn">Login</button>
+    </form>
+
+    <p id="msg"></p>
+  </div>
+</div>
+
+<script>
+  var msg = document.getElementById('msg');
+  var btn = document.getElementById('btn');
+  var pass = document.getElementById('password');
+
+  // show / hide password
+  document.getElementById('eye').onclick = function () {
+    pass.type = pass.type === 'password' ? 'text' : 'password';
+  };
+
+  document.getElementById('loginForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    msg.className = '';
+    msg.textContent = 'Checking…';
+    btn.disabled = true;
+
+    var username = document.getElementById('username').value.trim();
+    try {
+      var res = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: username, password: pass.value })
+      });
+      var result = await res.json();
+      msg.textContent = result.message;
+      msg.className = result.ok ? 'good' : 'bad';
+
+      if (result.ok) {
+        try { localStorage.setItem('zm_user', username); } catch (err) {}
+        // the admin goes straight to the dashboard
+        setTimeout(function () { window.location.href = result.role === 'admin' ? 'admin-dashboard.html' : 'index.html'; }, 1000);
+      } else {
+        btn.disabled = false;
+      }
+    } catch (err) {
+      msg.textContent = 'Cannot reach the server. Is "node server.js" running?';
+      msg.className = 'bad';
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>

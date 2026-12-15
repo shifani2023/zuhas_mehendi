@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointments | Zuhas Mehendi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #22302a;
+    --emerald: #14513c;
+    --emerald-dark: #0b3025;
+    --gold: #d4a84b;
+    --gold-dark: #b98a2c;
+    --gold-light: #f3dfa2;
+    --ivory: #fffdf7;
+    --sand: #f4ecd8;
+    --free: #2e9e66;
+    --booked: #d8473c;
+    --busy: #b9bdb7;
+    --wa: #1da851;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', Arial, sans-serif; background: var(--ivory); color: var(--ink); line-height: 1.6; font-size: 16px; }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; }
+  img { max-width: 100%; display: block; }
+
+  header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 3px solid var(--gold); box-shadow: 0 4px 18px rgba(11,48,37,0.08); }
+  .nav { max-width: 1200px; margin: 0 auto; padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .logo { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; font-weight: 700; color: var(--emerald); text-decoration: none; }
+  .logo span { color: var(--gold-dark); }
+  .menu { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .menu a { color: var(--ink); text-decoration: none; font-size: 0.97rem; padding: 8px 16px; border-radius: 30px; transition: 0.3s; }
+  .menu a:hover, .menu a.active { background: var(--emerald); color: var(--gold-light); }
+  .burger { display: none; background: none; border: 0; font-size: 1.9rem; color: var(--emerald); cursor: pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(135deg, var(--emerald-dark), var(--emerald)); }
+  .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
+  .hero .shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(11,48,37,0.94) 25%, rgba(11,48,37,0.55)); }
+  .hero-in { position: relative; max-width: 1200px; margin: 0 auto; padding: 56px 22px 92px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+  .hero small { color: var(--gold); letter-spacing: 5px; text-transform: uppercase; font-size: 0.85rem; }
+  .hero h1 { font-size: clamp(3rem, 7vw, 5rem); color: var(--gold-light); line-height: 1; margin: 10px 0 16px; }
+  .hero p { max-width: 520px; font-weight: 300; color: #e6efe6; font-size: 1.12rem; }
+  .cta { display: inline-block; margin-top: 24px; padding: 15px 34px; border-radius: 40px; text-decoration: none; font-weight: 600; background: linear-gradient(135deg, var(--gold-light), var(--gold) 60%, var(--gold-dark)); color: var(--emerald-dark); transition: 0.3s; animation: pulse 2.6s infinite; }
+  .cta:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0,0,0,0.35); }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(212,168,75,0.55); } 50% { box-shadow: 0 0 0 14px rgba(212,168,75,0); } }
+  .collage { position: relative; height: 340px; }
+  .collage .a, .collage .b { position: absolute; overflow: hidden; border: 4px solid var(--gold); box-shadow: 0 24px 50px rgba(0,0,0,0.45); background: var(--emerald); }
+  .collage .a { width: 60%; height: 100%; right: 0; top: 0; border-radius: 999px 999px 24px 24px; animation: float 6s ease-in-out infinite; }
+  .collage .b { width: 42%; aspect-ratio: 1; left: 0; bottom: -8px; border-radius: 50%; animation: float 7s ease-in-out infinite reverse; }
+  .collage img { width: 100%; height: 100%; object-fit: cover; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 56px; display: block; }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 22px 70px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: start; }
+
+  /* ---------- CALENDAR ---------- */
+  .cal { background: #fff; border-radius: 24px; padding: 24px; box-shadow: 0 16px 44px rgba(11,48,37,0.11); border-top: 5px solid var(--gold); }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .cal-head h2 { font-size: 2.3rem; color: var(--emerald); line-height: 1; }
+  .arrows button { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); background: #fff; color: var(--emerald); font-size: 1.3rem; cursor: pointer; margin-left: 6px; }
+  .arrows button:hover:not(:disabled) { background: var(--sand); }
+  .arrows button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
+  .dow { text-align: center; font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; color: #6c7a70; padding: 4px 0; }
+  .day { position: relative; aspect-ratio: 1 / 0.92; border: 1.5px solid #eee5cd; border-radius: 14px; background: #fffdf7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-family: inherit; font-size: 1.05rem; color: var(--ink); cursor: pointer; transition: 0.2s; padding: 2px; }
+  .day:hover:not(.off) { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 16px rgba(212,168,75,0.3); }
+  .day.off { background: transparent; border-color: transparent; color: #c3c8c2; cursor: default; }
+  .day.empty { visibility: hidden; }
+  .day.sel { background: var(--emerald); color: var(--gold-light); border-color: var(--emerald); }
+  .day.fest { border-color: var(--gold); background: linear-gradient(160deg, #fffdf7, #fbf0cf); }
+  .day.fest.sel { background: var(--emerald); }
+  .day .n { font-weight: 600; line-height: 1; }
+  .day .d { display: flex; gap: 4px; }
+  .day .d i { width: 10px; height: 10px; border-radius: 50%; }
+  .d .free { background: var(--free); }
+  .d .booked { background: var(--booked); }
+  .d .busy { background: var(--busy); }
+  .day .star { position: absolute; top: 2px; right: 6px; font-size: 0.7rem; color: var(--gold-dark); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 0.85rem; color: #5b6a60; }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .legend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .legend i.f { background: var(--free); } .legend i.b { background: var(--booked); } .legend i.u { background: var(--busy); }
+  .legend i.s { border-radius: 4px; border: 2px solid var(--gold); background: #fbf0cf; }
+
+  /* ---------- BOOKING PANEL ---------- */
+  .side { background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 16px 44px rgba(11,48,37,0.11); border-top: 5px solid var(--emerald); position: sticky; top: 86px; }
+  .pic { position: relative; height: 150px; background: linear-gradient(135deg, var(--emerald-dark), var(--emerald)); }
+  .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,48,37,0.85), rgba(11,48,37,0.05) 70%); }
+  .pic .cap { position: absolute; z-index: 2; left: 20px; bottom: 12px; color: var(--gold-light); font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; line-height: 1; }
+  .steps { display: flex; gap: 6px; padding: 14px 18px 0; }
+  .steps span { flex: 1; text-align: center; font-size: 0.78rem; font-weight: 500; padding: 6px 4px; border-radius: 20px; background: #eee9d8; color: #8a8f8b; transition: 0.3s; }
+  .steps span.on { background: var(--emerald); color: var(--gold-light); }
+  .panel { padding: 18px 22px 24px; }
+  .panel h3 { font-size: 2rem; color: var(--emerald); line-height: 1.05; }
+  .panel .sub { color: #6c7a70; font-size: 0.92rem; margin: 4px 0 16px; }
+  .empty-msg { text-align: center; padding: 14px 6px; color: #5b6a60; font-size: 0.98rem; }
+  .empty-msg .big { font-size: 2.6rem; }
+  .festbox { background: #fff6e0; border-left: 4px solid var(--gold); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; margin-bottom: 14px; }
+  .slot { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; font-family: inherit; padding: 15px 17px; border: 2px solid #e3d9bf; border-radius: 16px; background: #fffdf7; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+  .slot b { display: block; color: var(--emerald); font-size: 1.08rem; }
+  .slot span { font-size: 0.88rem; color: #5b6a60; }
+  .slot em { font-style: normal; font-size: 0.78rem; font-weight: 600; padding: 3px 12px; border-radius: 20px; white-space: nowrap; }
+  .slot.free:hover { border-color: var(--free); transform: translateX(3px); }
+  .slot.free em { background: #e1f4e8; color: #1b7a4b; }
+  .slot.sel { border-color: var(--emerald); background: #eef8f1; box-shadow: 0 0 0 4px rgba(20,81,60,0.12); }
+  .slot.booked, .slot.busy { cursor: not-allowed; background: #f3f2ec; }
+  .slot.booked b, .slot.busy b { color: #8a8f8b; }
+  .slot.booked em { background: #fbe0de; color: #b3261e; }
+  .slot.busy em { background: #e8e9e5; color: #6c7a70; }
+  .f { margin-bottom: 12px; }
+  .f label { display: block; font-size: 0.76rem; letter-spacing: 1px; text-transform: uppercase; color: var(--emerald); font-weight: 500; margin-bottom: 5px; }
+  .f input { width: 100%; padding: 13px 15px; font-family: inherit; font-size: 1rem; color: var(--ink); border: 1.5px solid #e3d9bf; border-radius: 12px; background: #fff; outline: none; }
+  .f input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,168,75,0.22); }
+  .picked { background: var(--sand); border-radius: 12px; padding: 11px 15px; font-size: 0.93rem; margin: 6px 0 14px; }
+  .picked b { color: var(--emerald); }
+  .go { display: block; width: 100%; padding: 15px; border: 0; border-radius: 40px; cursor: pointer; font-family: inherit; font-size: 1.05rem; font-weight: 600; text-align: center; text-decoration: none; background: linear-gradient(135deg, var(--emerald), var(--emerald-dark)); color: var(--gold-light); border-bottom: 3px solid var(--gold); transition: 0.25s; }
+  .go:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(11,48,37,0.3); }
+  .go:disabled { opacity: 0.6; cursor: wait; }
+  .go.wa { background: var(--wa); color: #fff; border-bottom-color: #14803b; margin-top: 10px; }
+  .ghost { width: 100%; margin-top: 10px; padding: 12px; border-radius: 40px; border: 1.5px solid var(--gold); background: #fff; color: var(--emerald); font-family: inherit; font-size: 0.97rem; cursor: pointer; }
+  .note { font-size: 0.85rem; color: #6c7a70; text-align: center; margin-top: 10px; }
+  #msg { min-height: 22px; margin-top: 10px; font-size: 0.93rem; text-align: center; color: #b3261e; }
+  .thanks { text-align: center; }
+  .thanks .big { font-size: 3rem; }
+  .thanks h3 { margin: 4px 0 8px; }
+  .thanks p { font-size: 1rem; color: #3f4d45; margin-bottom: 8px; }
+  .thanks .who { display: inline-block; margin-top: 4px; padding: 9px 20px; border-radius: 30px; background: var(--sand); color: var(--emerald); font-weight: 600; text-decoration: none; }
+
+  footer { background: var(--emerald-dark); color: #c9d8cb; text-align: center; padding: 30px 20px; font-size: 0.95rem; border-top: 3px solid var(--gold); }
+  footer b { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; }
+  footer a { color: var(--gold-light); font-size: 0.85rem; }
+
+  @media (max-width: 900px) {
+    .burger { display: block; }
+    .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: #fff; padding: 12px; border-bottom: 3px solid var(--gold); }
+    .menu.open { display: flex; }
+    .menu a { display: block; text-align: center; }
+    .hero-in { grid-template-columns: 1fr; text-align: center; padding: 42px 22px 88px; }
+    .hero p { margin: 0 auto; }
+    .collage { height: 280px; max-width: 380px; margin: 0 auto; width: 100%; }
+    .wrap { grid-template-columns: 1fr; }
+    .side { position: static; }
+  }
+  @media (max-width: 520px) {
+    .cal { padding: 14px; }
+    .grid { gap: 4px; }
+    .day { font-size: 0.92rem; border-radius: 10px; }
+    .day .d i { width: 7px; height: 7px; }
+    .cal-head h2 { font-size: 1.8rem; }
+    .panel { padding: 16px 16px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Zuhas <span>Mehendi</span></a>
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="appointments.html" class="active">Appointments</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="bg" src="images/Screenshot%202026-10-21%20214746.png" alt="" onerror="this.remove()">
+  <div class="shade"></div>
+  <div class="hero-in">
+    <div>
+      <small>Book your henna</small>
+      <h1>Appointments</h1>
+      <p>Choose a day on the calendar, pick your slot and send your request. Zuha will contact you to confirm every detail.</p>
+      <a class="cta" href="#book">Pick my day ↓</a>
+    </div>
+    <div class="collage">
+      <div class="a"><img src="images/Screenshot%202026-10-21%20214746.png" alt="Bridal henna" onerror="this.remove()"></div>
+      <div class="b"><img src="images/Screenshot%202026-10-21%20214809.png" alt="Henna design" onerror="this.remove()"></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none"><path d="M0,28 C260,64 520,0 760,28 C1000,56 1220,10 1440,32 L1440,56 L0,56 Z" fill="#fffdf7"/></svg>
+</section>
+
+<div class="wrap" id="book">
+
+  <section class="cal">
+    <div class="cal-head">
+      <h2 id="monthName">Loading…</h2>
+      <div class="arrows"><button id="prev" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button></div>
+    </div>
+    <div class="grid" id="dows"></div>
+    <div class="grid" id="days"></div>
+    <div class="legend">
+      <span><i class="f"></i> Slot available</span>
+      <span><i class="b"></i> Already booked</span>
+      <span><i class="u"></i> Zuha is busy</span>
+      <span><i class="s"></i> Festival week (open booking)</span>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="pic">
+      <img id="picImg" src="images/Screenshot%202026-10-21%20215122.png" alt="" onerror="this.remove()">
+      <div class="cap" id="picCap">Book your slot</div>
+    </div>
+    <div class="steps" id="steps"><span class="on">1 Day</span><span>2 Slot</span><span>3 Details</span></div>
+    <div class="panel" id="side"></div>
+  </aside>
+</div>
+
+<footer>
+  <b>Zuhas Mehendi</b><br>
+  © 2026 Zuhas Mehendi. All rights reserved.<br>
+  <a href="login.html">Admin login</a>
+</footer>
+
+<script>
+  var cal = null;
+  var monthIdx = 0;          // months after the first month
+  var selDate = null;
+  var selSlot = null;
+
+  var FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function key(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function longDate(s) { var x = parse(s); return FULL[x.getDay()] + ', ' + x.getDate() + ' ' + MONTHS[x.getMonth()] + ' ' + x.getFullYear(); }
+  function phoneDigits(p) { var x = String(p).replace(/\D/g, ''); return x.indexOf('0') === 0 ? '94' + x.slice(1) : x; }
+
+  document.getElementById('burger').onclick = function () { document.getElementById('menu').classList.toggle('open'); };
+  document.getElementById('dows').innerHTML = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (d) { return '<div class="dow">' + d + '</div>'; }).join('');
+
+  // an Admin link appears only for the admin
+  fetch('/me').then(function (r) { return r.json(); }).then(function (me) {
+    if (!me.loggedIn || me.role !== 'admin') return;
+    var li = document.createElement('li');
+    li.innerHTML = '<a href="admin-dashboard.html">Admin</a>';
+    document.getElementById('menu').appendChild(li);
+  }).catch(function () {});
+
+  // ---------- load the calendar ----------
+  function load() {
+    return fetch('/api/calendar').then(function (r) { return r.json(); }).then(function (data) {
+      cal = data;
+      if (!cal.days || !cal.first) { document.getElementById('monthName').textContent = 'Calendar unavailable'; return; }
+      renderCalendar();
+      renderSide();
+    }).catch(function () {
+      document.getElementById('monthName').textContent = 'Cannot reach the server';
+    });
+  }
+  load();
+
+  function monthAt(i) { var f = parse(cal.first); return new Date(f.getFullYear(), f.getMonth() + i, 1); }
+  function lastMonthIdx() {
+    var f = parse(cal.first), l = parse(cal.last);
+    return (l.getFullYear() - f.getFullYear()) * 12 + (l.getMonth() - f.getMonth());
+  }
+
+  function renderCalendar() {
+    var m = monthAt(monthIdx);
+    var y = m.getFullYear(), mo = m.getMonth();
+    document.getElementById('monthName').textContent = MONTHS[mo] + ' ' + y;
+    document.getElementById('prev').disabled = monthIdx <= 0;
+    document.getElementById('next').disabled = monthIdx >= lastMonthIdx();
+
+    var offset = (new Date(y, mo, 1).getDay() + 6) % 7;      // Monday first
+    var total = new Date(y, mo + 1, 0).getDate();
+    var html = '';
+    for (var e = 0; e < offset; e++) html += '<div class="day empty"></div>';
+    for (var d = 1; d <= total; d++) {
+      var k = key(y, mo, d);
+      var info = cal.days[k];
+      if (!info) { html += '<div class="day off"><span class="n">' + d + '</span></div>'; continue; }
+      var dots = cal.slots.map(function (s) { return '<i class="' + info.slots[s.id] + '"></i>'; }).join('');
+      html += '<button class="day' + (info.festival ? ' fest' : '') + (selDate === k ? ' sel' : '') + '" data-d="' + k + '" title="' + esc(info.festival ? info.festival : '') + '">' +
+              (info.festival ? '<span class="star">★</span>' : '') + '<span class="n">' + d + '</span><span class="d">' + dots + '</span></button>';
+    }
+    document.getElementById('days').innerHTML = html;
+  }
+
+  document.getElementById('prev').onclick = function () { if (monthIdx > 0) { monthIdx--; renderCalendar(); } };
+  document.getElementById('next').onclick = function () { if (monthIdx < lastMonthIdx()) { monthIdx++; renderCalendar(); } };
+
+  document.getElementById('days').addEventListener('click', function (e) {
+    var b = e.target.closest('.day[data-d]');
+    if (!b) return;
+    selDate = b.getAttribute('data-d');
+    selSlot = null;
+    renderCalendar();
+    renderSide();
+    if (window.innerWidth <= 900) document.querySelector('.side').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // ---------- booking panel: slots, details, thank you ----------
+  var side = document.getElementById('side');
+
+  function setSteps(n) {
+    var s = document.querySelectorAll('#steps span');
+    for (var i = 0; i < s.length; i++) s[i].classList.toggle('on', i < n);
+  }
+
+  function renderSide() {
+    if (!selDate || !cal.days[selDate]) {
+      setSteps(1);
+      document.getElementById('picCap').textContent = 'Book your slot';
+      side.innerHTML = '<div class="empty-msg"><div class="big">📅</div><h3>Choose a day</h3><p>Tap a day on the calendar to see the two henna slots.<br><br>Bookings are open from tomorrow, up to 6 months ahead.</p></div>';
+      return;
+    }
+    var info = cal.days[selDate];
+    setSteps(selSlot ? 3 : 2);
+    document.getElementById('picCap').textContent = selSlot ? 'Almost there!' : 'Pick your slot';
+    var html = '<h3>' + esc(longDate(selDate)) + '</h3><p class="sub">Choose a slot for your henna.</p>';
+    if (info.festival) html += '<div class="festbox">🎉 <b>' + esc(info.festival) + '</b>: bookings are open for everyone this week. Zuha will confirm each request.</div>';
+
+    cal.slots.forEach(function (s) {
+      var st = info.slots[s.id];
+      var label = st === 'free' ? 'Available' : st === 'booked' ? 'Booked' : 'Not available';
+      html += '<button class="slot ' + st + (selSlot === s.id ? ' sel' : '') + '" data-s="' + s.id + '"' + (st === 'free' ? '' : ' disabled') + '>' +
+              '<div><b>' + esc(s.label) + '</b><span>' + esc(s.time) + '</span></div><em>' + label + '</em></button>';
+    });
+
+    if (selSlot) {
+      var slot = cal.slots.filter(function (s) { return s.id === selSlot; })[0];
+      html += '<div class="picked">You are requesting:<br><b>' + esc(longDate(selDate)) + '</b><br>' + esc(slot.label) + ' · ' + esc(slot.time) + '</div>' +
+        '<form id="bookForm" novalidate>' +
+          '<div class="f"><label for="b_name">Your name</label><input id="b_name" type="text" maxlength="100" autocomplete="name"></div>' +
+          '<div class="f"><label for="b_phone">Phone number</label><input id="b_phone" type="tel" placeholder="07XXXXXXXX" autocomplete="tel"></div>' +
+          '<button type="submit" class="go" id="bookBtn">Confirm my request</button>' +
+          '<p id="msg"></p>' +
+        '</form>' +
+        '<p class="note">Zuha will confirm your slot and contact you ASAP.</p>';
+    } else {
+      html += '<p class="note">Tap an available slot to continue.</p>';
+    }
+    side.innerHTML = html;
+  }
+
+  side.addEventListener('click', function (e) {
+    var s = e.target.closest('.slot[data-s]');
+    if (s && !s.disabled) { selSlot = Number(s.getAttribute('data-s')); renderSide(); var n = document.getElementById('b_name'); if (n) n.focus(); }
+    if (e.target.id === 'again') { selDate = null; selSlot = null; load(); }
+  });
+
+  side.addEventListener('submit', function (e) {
+    if (e.target.id !== 'bookForm') return;
+    e.preventDefault();
+    var msg = document.getElementById('msg');
+    var name = document.getElementById('b_name').value.trim();
+    var phone = document.getElementById('b_phone').value.trim();
+    if (name.length < 2) { msg.textContent = 'Please enter your name.'; return; }
+    if (!/^\+?\d{9,12}$/.test(phone.replace(/[\s-]/g, ''))) { msg.textContent = 'Enter a valid phone number.'; return; }
+
+    var btn = document.getElementById('bookBtn');
+    btn.disabled = true;
+    msg.textContent = '';
+    fetch('/api/appointments', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ date: selDate, slot: selSlot, name: name, phone: phone })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (!res.ok) { btn.disabled = false; msg.textContent = res.message; load(); return; }
+      showThanks(res);
+      load();
+    }).catch(function () { btn.disabled = false; msg.textContent = 'Cannot reach the server. Please try again.'; });
+  });
+
+  function showThanks(res) {
+    var phone = res.zuha_phone;
+    setSteps(3);
+    document.getElementById('picImg').src = 'images/Screenshot%202026-10-22%20071840.png';
+    document.getElementById('picCap').textContent = 'Request sent! 🌿';
+    side.innerHTML = '<div class="thanks"><div class="big">✅</div><h3>Request received!</h3>' +
+      '<p>' + esc(res.message) + '</p>' +
+      '<p>Zuha’s contact:<br><a class="who" href="tel:' + esc(phone) + '">📞 ' + esc(phone) + '</a></p>' +
+      '<a class="go wa" target="_blank" rel="noopener" href="https://wa.me/' + phoneDigits(phone) + '">💬 Message Zuha on WhatsApp</a>' +
+      '<button class="ghost" id="again">Book another day</button></div>';
+    selSlot = null;
+  }
+</script>
+
+</body>
+</html>

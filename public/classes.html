@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classes | Zuhas Mehendi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #22302a;
+    --emerald: #14513c;
+    --emerald-dark: #0b3025;
+    --gold: #d4a84b;
+    --gold-dark: #b98a2c;
+    --gold-light: #f3dfa2;
+    --ivory: #fffdf7;
+    --sand: #f4ecd8;
+    --danger: #b3261e;
+    --wa: #1da851;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', Arial, sans-serif; background: var(--ivory); color: var(--ink); line-height: 1.6; font-size: 16px; }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; }
+  img { max-width: 100%; display: block; }
+
+  /* ---------- TOP BAR ---------- */
+  header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 3px solid var(--gold); box-shadow: 0 4px 18px rgba(11,48,37,0.08); }
+  .nav { max-width: 1200px; margin: 0 auto; padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .logo { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; font-weight: 700; color: var(--emerald); text-decoration: none; }
+  .logo span { color: var(--gold-dark); }
+  .menu { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .menu a { color: var(--ink); text-decoration: none; font-size: 0.97rem; padding: 8px 16px; border-radius: 30px; transition: 0.3s; }
+  .menu a:hover, .menu a.active { background: var(--emerald); color: var(--gold-light); }
+  .burger { display: none; background: none; border: 0; font-size: 1.9rem; color: var(--emerald); cursor: pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(135deg, var(--emerald-dark), var(--emerald)); }
+  .hero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; }
+  .hero .shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(11,48,37,0.94) 25%, rgba(11,48,37,0.55)); }
+  .hero-in { position: relative; max-width: 1200px; margin: 0 auto; padding: 64px 22px 96px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+  .hero small { color: var(--gold); letter-spacing: 5px; text-transform: uppercase; font-size: 0.85rem; }
+  .hero h1 { font-size: clamp(3rem, 7vw, 5rem); color: var(--gold-light); line-height: 1; margin: 10px 0 16px; }
+  .hero p { max-width: 520px; font-weight: 300; color: #e6efe6; font-size: 1.12rem; }
+  .cta { display: inline-block; margin-top: 26px; padding: 15px 34px; border-radius: 40px; text-decoration: none; font-weight: 600; background: linear-gradient(135deg, var(--gold-light), var(--gold) 60%, var(--gold-dark)); color: var(--emerald-dark); transition: 0.3s; animation: pulse 2.6s infinite; }
+  .cta:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0,0,0,0.35); }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(212,168,75,0.55); } 50% { box-shadow: 0 0 0 14px rgba(212,168,75,0); } }
+
+  .collage { position: relative; height: 400px; }
+  .collage .a, .collage .b { position: absolute; overflow: hidden; border: 4px solid var(--gold); box-shadow: 0 24px 50px rgba(0,0,0,0.45); background: var(--emerald); }
+  .collage .a { width: 62%; height: 100%; right: 0; top: 0; border-radius: 999px 999px 24px 24px; animation: float 6s ease-in-out infinite; }
+  .collage .b { width: 44%; aspect-ratio: 1; left: 0; bottom: -10px; border-radius: 50%; animation: float 7s ease-in-out infinite reverse; }
+  .collage img { width: 100%; height: 100%; object-fit: cover; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 56px; display: block; }
+
+  /* ---------- PHOTO BAND ---------- */
+  .band { max-width: 1200px; margin: 0 auto; padding: 14px 22px 0; }
+  .band-in { position: relative; height: 240px; border-radius: 26px; overflow: hidden; background: var(--emerald); box-shadow: 0 16px 40px rgba(11,48,37,0.18); }
+  .band-in img { width: 100%; height: 100%; object-fit: cover; }
+  .band-in::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,48,37,0.8), rgba(11,48,37,0.05) 70%); }
+  .band-in .cap { position: absolute; z-index: 2; left: 34px; top: 50%; transform: translateY(-50%); max-width: 460px; color: #fff; }
+  .band-in .cap h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--gold-light); line-height: 1.05; }
+  .band-in .cap p { font-weight: 300; margin-top: 6px; color: #e6efe6; }
+
+  /* ---------- COURSES ---------- */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 36px 22px 70px; }
+  .course { background: #fff; border-radius: 26px; overflow: hidden; margin-bottom: 40px; box-shadow: 0 16px 44px rgba(11,48,37,0.11); border: 1px solid #efe7d2; opacity: 0; transform: translateY(26px); transition: 0.7s; }
+  .course.in { opacity: 1; transform: none; }
+  .c-head { padding: 30px 34px; background: linear-gradient(135deg, var(--emerald-dark), var(--emerald)); color: #fff; border-bottom: 4px solid var(--gold); }
+  .tag { display: inline-block; font-size: 0.74rem; letter-spacing: 2px; text-transform: uppercase; color: var(--emerald-dark); background: linear-gradient(135deg, var(--gold-light), var(--gold)); padding: 4px 16px; border-radius: 20px; margin-bottom: 10px; font-weight: 600; }
+  .c-head h2 { font-size: clamp(2rem, 4.5vw, 2.9rem); color: var(--gold-light); line-height: 1.05; }
+  .c-head p { margin-top: 10px; max-width: 760px; font-weight: 300; color: #e6efe6; font-size: 1.02rem; }
+  .c-body { display: grid; grid-template-columns: 1.1fr 0.9fr; }
+  .c-info { padding: 28px 34px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .fact { background: var(--sand); border-radius: 14px; padding: 11px 15px; }
+  .fact small { display: block; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: #6c7a70; }
+  .fact b { color: var(--emerald); font-size: 1.1rem; }
+  .c-info h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; color: var(--emerald); margin: 18px 0 6px; }
+  .c-info ul { list-style: none; }
+  .c-info li { padding: 5px 0 5px 28px; position: relative; font-size: 0.98rem; color: #3f4d45; }
+  .c-info li::before { content: "✦"; position: absolute; left: 0; color: var(--gold-dark); }
+  .loc { margin-top: 16px; padding: 12px 16px; background: #fff6e0; border-left: 4px solid var(--gold); border-radius: 8px; font-size: 0.93rem; }
+
+  /* ---------- BATCH TICKETS ---------- */
+  .c-slots { padding: 28px 28px 28px 6px; }
+  .c-slots h3 { font-size: 2rem; color: var(--emerald); line-height: 1.05; }
+  .c-slots .hint { font-size: 0.88rem; color: #6c7a70; margin: 4px 0 16px; }
+  .batch { display: grid; grid-template-columns: 76px 1fr; gap: 0; border: 1.5px solid #e3d9bf; border-radius: 18px; margin-bottom: 14px; background: #fffdf7; overflow: hidden; transition: 0.25s; }
+  .batch:hover { border-color: var(--gold); box-shadow: 0 10px 24px rgba(212,168,75,0.28); transform: translateY(-2px); }
+  .batch.full { opacity: 0.6; }
+  .date { display: grid; place-content: center; text-align: center; background: linear-gradient(160deg, var(--emerald), var(--emerald-dark)); color: var(--gold-light); padding: 10px 4px; }
+  .date b { display: block; font-family: 'Poppins', Arial, sans-serif; font-weight: 600; font-size: 2rem; line-height: 1; margin-bottom: 4px; }
+  .date span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; }
+  .b-main { padding: 14px 16px; border-left: 2px dashed #e3d9bf; display: grid; gap: 4px; }
+  .b-main b { color: var(--emerald); font-size: 1.05rem; }
+  .b-main .line { font-size: 0.85rem; color: #5b6a60; }
+  .dots { display: flex; gap: 5px; margin: 6px 0 2px; flex-wrap: wrap; }
+  .dots i { width: 13px; height: 13px; border-radius: 50%; background: #d9e8dd; border: 1px solid #b9d3c1; }
+  .dots i.on { background: var(--gold); border-color: var(--gold-dark); }
+  .left { font-size: 0.84rem; font-weight: 600; }
+  .left.ok { color: #1b7a4b; }
+  .left.few { color: #b8650b; animation: blink 1.6s infinite; }
+  .left.none { color: var(--danger); }
+  @keyframes blink { 50% { opacity: 0.55; } }
+  .reg { margin-top: 8px; border: 0; border-radius: 30px; padding: 12px 22px; cursor: pointer; font-family: inherit; font-size: 0.97rem; font-weight: 600; background: linear-gradient(135deg, var(--emerald), var(--emerald-dark)); color: var(--gold-light); border-bottom: 3px solid var(--gold); transition: 0.25s; }
+  .reg:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(11,48,37,0.3); }
+  .reg:disabled { background: #e6e6e1; color: #7b827d; border-bottom-color: #cfcfc8; cursor: not-allowed; }
+  .nobatch { background: var(--sand); border-radius: 16px; padding: 26px 18px; text-align: center; font-size: 0.97rem; color: #4d5b53; }
+  .nobatch a { color: var(--emerald); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--gold); }
+
+  /* ---------- POP-UPS ---------- */
+  .modal { position: fixed; inset: 0; z-index: 100; background: rgba(11,48,37,0.66); display: none; align-items: flex-start; justify-content: center; padding: 24px 14px; overflow-y: auto; }
+  .modal.show { display: flex; }
+  .box { position: relative; width: min(660px, 100%); margin: auto; background: var(--ivory); border-radius: 24px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.45); animation: pop 0.35s ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: none; } }
+  .banner { position: relative; height: 170px; background: linear-gradient(135deg, var(--emerald-dark), var(--emerald)); border-bottom: 4px solid var(--gold); }
+  .banner img { width: 100%; height: 100%; object-fit: cover; }
+  .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,48,37,0.88), rgba(11,48,37,0.1) 70%); }
+  .banner .cap { position: absolute; z-index: 2; left: 26px; bottom: 16px; right: 60px; color: #fff; }
+  .banner .cap small { color: var(--gold); letter-spacing: 3px; text-transform: uppercase; font-size: 0.75rem; }
+  .banner .cap h2 { font-size: 2.3rem; color: var(--gold-light); line-height: 1; }
+  .x { position: absolute; top: 12px; right: 14px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.92); font-size: 1.2rem; color: var(--emerald); cursor: pointer; }
+  .inner { padding: 22px 26px 26px; }
+  .chosen { background: #fff; border: 1.5px solid var(--gold); border-radius: 14px; padding: 11px 15px; margin-bottom: 14px; font-size: 0.95rem; }
+  .chosen b { color: var(--emerald); }
+  .f { margin-bottom: 12px; }
+  .f label { display: block; font-size: 0.76rem; letter-spacing: 1px; text-transform: uppercase; color: var(--emerald); font-weight: 500; margin-bottom: 5px; }
+  .f input, .f select, .f textarea { width: 100%; padding: 12px 14px; font-family: inherit; font-size: 1rem; color: var(--ink); border: 1.5px solid #e3d9bf; border-radius: 12px; background: #fff; outline: none; }
+  .f textarea { resize: vertical; min-height: 64px; }
+  .f input:focus, .f select:focus, .f textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,168,75,0.22); }
+  .f input[readonly] { background: #f3eedd; color: #5b6a60; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sec { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: var(--emerald); margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 1px dashed #e3d9bf; }
+  .go { display: block; width: 100%; margin-top: 10px; padding: 15px; border: 0; border-radius: 40px; cursor: pointer; font-family: inherit; font-size: 1.05rem; font-weight: 600; text-align: center; text-decoration: none; background: linear-gradient(135deg, var(--gold-light), var(--gold) 60%, var(--gold-dark)); color: var(--emerald-dark); }
+  .go:disabled { opacity: 0.6; cursor: wait; }
+  .go.wa { background: var(--wa); color: #fff; }
+  .ghost { width: 100%; margin-top: 10px; padding: 12px; border-radius: 40px; border: 1.5px solid var(--gold); background: #fff; color: var(--emerald); font-family: inherit; font-size: 0.97rem; cursor: pointer; }
+  #formMsg { min-height: 22px; margin-top: 10px; font-size: 0.95rem; text-align: center; color: var(--danger); }
+  .big { font-size: 1.08rem; margin-bottom: 12px; }
+  .big b { color: var(--emerald); }
+  ol.steps2 { margin: 0 0 14px 20px; font-size: 0.95rem; color: #4d5b53; }
+  ol.steps2 li { margin-bottom: 6px; }
+  .bank { background: #fff; border: 1.5px solid var(--gold); border-radius: 14px; padding: 15px 18px; font-size: 0.98rem; line-height: 1.6; margin-bottom: 14px; }
+  .bank b { color: var(--emerald); }
+  .bank small { display: block; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: #6c7a70; margin-top: 4px; }
+  .sub { color: #6c7a70; font-size: 0.95rem; margin: 6px 0 12px; }
+
+  .toast { position: fixed; bottom: 26px; left: 50%; transform: translate(-50%, 30px); opacity: 0; z-index: 120; background: var(--emerald-dark); color: var(--gold-light); padding: 12px 26px; border-radius: 30px; border: 1px solid var(--gold); font-size: 0.95rem; box-shadow: 0 10px 30px rgba(0,0,0,0.35); transition: 0.35s; pointer-events: none; max-width: 92%; text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  footer { background: var(--emerald-dark); color: #c9d8cb; text-align: center; padding: 30px 20px; font-size: 0.95rem; border-top: 3px solid var(--gold); }
+  footer b { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; }
+  footer a { color: var(--gold-light); font-size: 0.85rem; }
+
+  @media (max-width: 900px) {
+    .burger { display: block; }
+    .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: #fff; padding: 12px; border-bottom: 3px solid var(--gold); }
+    .menu.open { display: flex; }
+    .menu a { display: block; text-align: center; }
+    .hero-in { grid-template-columns: 1fr; padding: 44px 22px 90px; text-align: center; }
+    .hero p { margin: 0 auto; }
+    .collage { height: 320px; max-width: 420px; margin: 0 auto; width: 100%; }
+    .c-body { grid-template-columns: 1fr; }
+    .c-slots { padding: 0 22px 26px; }
+    .band-in .cap { left: 22px; right: 22px; }
+  }
+  @media (max-width: 520px) {
+    .c-head, .c-info { padding: 22px 18px; }
+    .band-in { height: 200px; }
+    .batch { grid-template-columns: 64px 1fr; }
+    .two { grid-template-columns: 1fr; }
+    .inner { padding: 18px 18px 22px; }
+    .banner { height: 140px; }
+    .banner .cap h2 { font-size: 1.9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Zuhas <span>Mehendi</span></a>
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="classes.html" class="active">Classes</a></li>
+      <li><a href="appointments.html">Appointments</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="bg" src="images/Screenshot%202026-10-21%20214746.png" alt="" onerror="this.remove()">
+  <div class="shade"></div>
+  <div class="hero-in">
+    <div>
+      <small>Learn the art</small>
+      <h1>Mehendi Classes</h1>
+      <p>Learn henna from Zuha herself. Pick your course, choose a batch and reserve your seat. Each batch has only 10 seats.</p>
+      <a class="cta" href="#courses">See batches and reserve a seat ↓</a>
+    </div>
+    <div class="collage">
+      <div class="a"><img src="images/Screenshot%202026-10-21%20214809.png" alt="Mehendi design" onerror="this.remove()"></div>
+      <div class="b"><img src="images/Screenshot%202026-10-22%20071840.png" alt="Henna class" onerror="this.remove()"></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none"><path d="M0,28 C260,64 520,0 760,28 C1000,56 1220,10 1440,32 L1440,56 L0,56 Z" fill="#fffdf7"/></svg>
+</section>
+
+<div class="band">
+  <div class="band-in">
+    <img src="images/Screenshot%202026-10-21%20215122.png" alt="" onerror="this.remove()">
+    <div class="cap"><h2>Your henna journey starts here</h2><p>Small batches, personal guidance and a certificate when you finish.</p></div>
+  </div>
+</div>
+
+<div class="wrap" id="courses"></div>
+
+<footer>
+  <b>Zuhas Mehendi</b><br>
+  © 2026 Zuhas Mehendi. All rights reserved.<br>
+  <a href="login.html">Admin login</a>
+</footer>
+
+<!-- REGISTRATION FORM -->
+<div class="modal" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="box">
+    <div class="banner">
+      <img src="images/Screenshot%202026-10-22%20072150.png" alt="" onerror="this.remove()">
+      <div class="cap"><small>Reserve your seat</small><h2 id="formTitle">Registration Form</h2></div>
+    </div>
+    <button class="x" id="formX" aria-label="Close">✕</button>
+    <div class="inner">
+      <div class="chosen" id="chosen"></div>
+      <form id="regForm" novalidate>
+        <div class="sec">About you</div>
+        <div class="f"><label for="f_name">1. Name</label><input id="f_name" type="text" maxlength="100" autocomplete="name"></div>
+        <div class="f"><label for="f_address">2. Address</label><textarea id="f_address" maxlength="300" autocomplete="street-address"></textarea></div>
+        <div class="two">
+          <div class="f"><label for="f_city">City</label><input id="f_city" type="text" maxlength="60"></div>
+          <div class="f"><label for="f_district">District</label><select id="f_district"><option value="">Choose district</option></select></div>
+        </div>
+        <div class="two">
+          <div class="f"><label for="f_contact">Contact number</label><input id="f_contact" type="tel" placeholder="07XXXXXXXX"></div>
+          <div class="f"><label for="f_age">3. Age</label><input id="f_age" type="number" min="8" max="90"></div>
+        </div>
+        <div class="f"><label for="f_edu">4. Education qualifications or education status</label><input id="f_edu" type="text" maxlength="150"></div>
+        <div class="two">
+          <div class="f"><label for="f_school">5. School / college</label><input id="f_school" type="text" maxlength="150"></div>
+          <div class="f"><label for="f_occ">6. Current occupation</label><input id="f_occ" type="text" maxlength="100"></div>
+        </div>
+        <div class="two">
+          <div class="f"><label for="f_dob">7. Date of birth</label><input id="f_dob" type="date"></div>
+          <div class="f"><label for="f_marital">8. Marital status</label>
+            <select id="f_marital"><option value="">Choose</option><option>Single</option><option>Married</option><option>Other</option></select></div>
+        </div>
+        <div class="sec">Contact</div>
+        <div class="two">
+          <div class="f"><label for="f_wa">WhatsApp number</label><input id="f_wa" type="tel" placeholder="07XXXXXXXX"></div>
+          <div class="f"><label for="f_guardian">Guardian number</label><input id="f_guardian" type="tel" placeholder="07XXXXXXXX"></div>
+        </div>
+        <div class="sec">Class time and requests</div>
+        <div class="f"><label for="f_time">The time you will attend our classes</label><input id="f_time" type="text" readonly></div>
+        <div class="f"><label for="f_req">Any specific requests</label><textarea id="f_req" maxlength="500"></textarea></div>
+        <button type="submit" class="go" id="regBtn">Reserve my seat</button>
+        <p id="formMsg"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MESSAGE -->
+<div class="modal" id="doneModal" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <div class="box">
+    <div class="banner">
+      <img src="images/Screenshot%202026-10-22%20072150.png" alt="" onerror="this.remove()">
+      <div class="cap"><small>Seat reserved</small><h2 id="doneTitle">You are registered! 🎉</h2></div>
+    </div>
+    <button class="x" id="doneX" aria-label="Close">✕</button>
+    <div class="inner">
+      <p class="sub" id="doneSub"></p>
+      <p class="big">Please pay the admission fee of <b id="doneFee"></b> to the account below and wait until the batch starts. We will contact you soon.</p>
+      <div class="bank">
+        <b>Muhammed Razik Fathima Zuhara</b>
+        <small>Account number</small>8015020488
+        <small>Bank</small>Commercial Bank, Mawanella branch
+      </div>
+      <ol class="steps2">
+        <li>Pay the admission fee to the account above.</li>
+        <li>WhatsApp your payment receipt to Zuha on <b id="donePhone"></b>.</li>
+        <li>Your seat is held for you. Zuha will confirm it after the payment is checked.</li>
+      </ol>
+      <a class="go wa" id="doneWa" target="_blank" rel="noopener">💬 Send receipt to Zuha on WhatsApp</a>
+      <button class="ghost" id="doneClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // The course descriptions. The fees and batches come from the database.
+  var CONTENT = {
+    'advanced-bridal': {
+      tag: '✨ By Zuha’s Mehendi',
+      intro: 'Take your skills to the next level with our Advanced Bridal Training Program, designed for serious learners and future professionals.',
+      sections: [
+        { title: 'What you’ll learn', items: [
+          'Wedding elements and story-based designs', 'Advanced peacock designs', 'Advanced elephant motifs',
+          'Swan and animal illustrations', 'Bridal figures', 'Groom figures', 'Baby shower concepts',
+          'Detailed bride and groom faces', 'Advanced finishing and detailing techniques' ] },
+        { title: 'Advanced training includes', items: [
+          'Professional detailing techniques', 'Client handling tips', 'Real bridal design structuring', 'Speed and perfection practice', 'Certificate provided' ] }
+      ],
+      note: '📍 Limited seats available'
+    },
+    'professional-online': {
+      tag: 'Online classes via Zoom',
+      intro: '25 designing modules and 21 textbook theory modules. Gain skills in mehendi artistry, from selecting quality products to mastering customer satisfaction.',
+      sections: [
+        { title: 'What you’ll learn', items: [
+          'Design techniques: lines, grids, flowers, mandalas, borders, leaves, feet and finger designs',
+          'Specialized styles: Arabic bridal, Pakistani, Indian bridal and leg mehendi',
+          'All the tips and tricks Zuha uses, shared from her own experience',
+          'Mixology: quality control for personal and bulk uses',
+          'Business strategy: social media marketing and business essentials' ] },
+        { title: 'Benefits', items: [
+          'Lifetime guidance: continued support and advice from instructors',
+          'Materials provided: quality mehendi cones and a mixology kit',
+          'Graduation ceremony: portfolio and certificate awarded at a ceremony in Kandy' ] }
+      ],
+      note: ''
+    },
+    'professional-physical': {
+      tag: 'Physical class · Kandy',
+      intro: '25 designing modules and 21 textbook theory modules. Gain skills in mehendi artistry, from selecting quality products to mastering customer satisfaction.',
+      sections: [
+        { title: 'What you’ll learn', items: [
+          'Design techniques: lines, grids, flowers, mandalas, borders, leaves, feet and finger designs',
+          'Specialized styles: Arabic bridal, Pakistani, Indian bridal and leg mehendi',
+          'Mixology: quality control for personal and bulk uses',
+          'Business strategy: social media marketing and business essentials' ] },
+        { title: 'Benefits', items: [
+          'Lifetime guidance: continued support and advice from instructors',
+          'Materials provided: quality mehendi cones and a mixology kit',
+          'Graduation ceremony: portfolio and certificate awarded at a ceremony at NICT Campus, Kandy' ] }
+      ],
+      note: ''
+    }
+  };
+  var DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  var info = { courses: [], zuha_phone: '076 939 9741', seats: 10 };
+  var chosen = null;     // { course, batch }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function money(n) { return 'Rs ' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 }); }
+  function d(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function longDate(s) { var x = d(s); return DAY[x.getDay()] + ', ' + x.getDate() + ' ' + MON[x.getMonth()] + ' ' + x.getFullYear(); }
+  function shortDate(s) { var x = d(s); return x.getDate() + ' ' + MON[x.getMonth()] + ' ' + x.getFullYear(); }
+  function phoneDigits(p) { var x = String(p).replace(/\D/g, ''); return x.indexOf('0') === 0 ? '94' + x.slice(1) : x; }
+  var toastTimer;
+  function toast(text) {
+    var t = document.getElementById('toast');
+    t.textContent = text;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2800);
+  }
+
+  document.getElementById('burger').onclick = function () { document.getElementById('menu').classList.toggle('open'); };
+
+  // an Admin link appears only for the admin
+  fetch('/me').then(function (r) { return r.json(); }).then(function (me) {
+    if (!me.loggedIn || me.role !== 'admin') return;
+    var li = document.createElement('li');
+    li.innerHTML = '<a href="admin-dashboard.html">Admin</a>';
+    document.getElementById('menu').appendChild(li);
+  }).catch(function () {});
+
+  // ---------- load and show ----------
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.06 }) : null;
+
+  function load() {
+    return fetch('/api/classes').then(function (r) { return r.json(); }).catch(function () { return { courses: [] }; }).then(function (data) {
+      info = data;
+      render();
+    });
+  }
+  load();
+
+  function render() {
+    var box = document.getElementById('courses');
+    if (!info.courses || info.courses.length === 0) {
+      box.innerHTML = '<div class="nobatch">Classes will be announced soon. Please call Zuha on <a href="tel:' + esc(info.zuha_phone || '') + '">' + esc(info.zuha_phone || '076 939 9741') + '</a>.</div>';
+      return;
+    }
+    box.innerHTML = info.courses.map(courseHtml).join('');
+    document.querySelectorAll('.course').forEach(function (c) { if (io) io.observe(c); else c.classList.add('in'); });
+  }
+
+  function courseHtml(c) {
+    var k = CONTENT[c.slug] || { tag: '', intro: '', sections: [], note: '' };
+    var sections = k.sections.map(function (s) {
+      return '<h4>' + esc(s.title) + '</h4><ul>' + s.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
+    }).join('');
+    var where = c.mode ? '<div class="loc">📍 ' + esc(c.mode) + '</div>' : '';
+    var note = k.note ? '<div class="loc">' + esc(k.note) + '. Contact: <b>' + esc(info.zuha_phone) + '</b></div>' : '';
+
+    var batches = c.batches.length === 0
+      ? '<div class="nobatch">No batch is open right now.<br>New batches will be announced soon. For details call <a href="tel:' + esc(info.zuha_phone) + '">' + esc(info.zuha_phone) + '</a>.</div>'
+      : c.batches.map(function (b) { return batchHtml(c, b); }).join('');
+
+    return '<section class="course">' +
+      '<div class="c-head"><span class="tag">' + esc(k.tag || 'Course') + '</span><h2>' + esc(c.name) + '</h2><p>' + esc(k.intro) + '</p></div>' +
+      '<div class="c-body">' +
+        '<div class="c-info">' +
+          '<div class="facts">' +
+            '<div class="fact"><small>Duration</small><b>' + c.months + ' months</b></div>' +
+            '<div class="fact"><small>Monthly fee</small><b>' + money(c.monthly_fee) + '</b></div>' +
+            '<div class="fact"><small>Admission fee</small><b>' + money(c.admission_fee) + '</b></div>' +
+            '<div class="fact"><small>Certificate</small><b>Provided</b></div>' +
+          '</div>' + sections + where + note +
+        '</div>' +
+        '<div class="c-slots"><h3>Choose your batch</h3><p class="hint">Each batch has ' + info.seats + ' seats. Tap “Reserve my seat” on the batch you like.</p>' + batches + '</div>' +
+      '</div></section>';
+  }
+
+  function batchHtml(c, b) {
+    var x = d(b.start_date);
+    var dots = '';
+    for (var i = 0; i < b.seats; i++) dots += '<i class="' + (i < b.taken ? 'on' : '') + '"></i>';
+    var left = b.left <= 0 ? '<span class="left none">Batch full</span>'
+             : b.left <= 3 ? '<span class="left few">Hurry! Only ' + b.left + ' of ' + b.seats + ' seats left</span>'
+             : '<span class="left ok">' + b.left + ' of ' + b.seats + ' seats left</span>';
+    var days = b.days.map(function (n) { return DAY[n]; }).join(' · ');
+    var button = b.left <= 0
+      ? '<button class="reg" disabled>Full</button>'
+      : '<button class="reg" data-c="' + c.id + '" data-b="' + b.id + '">Reserve my seat</button>';
+
+    return '<div class="batch' + (b.left <= 0 ? ' full' : '') + '">' +
+      '<div class="date"><div><b>' + x.getDate() + '</b><span>' + MON[x.getMonth()] + '<br>' + x.getFullYear() + '</span></div></div>' +
+      '<div class="b-main"><b>' + esc(b.time_label) + '</b>' +
+        '<div class="line">Starts ' + esc(DAY[x.getDay()]) + ' · classes on ' + esc(days) + '</div>' +
+        '<div class="line">Runs until ' + esc(shortDate(b.end_date)) + '</div>' +
+        '<div class="dots">' + dots + '</div>' + left + button + '</div>' +
+      '</div>';
+  }
+
+  document.getElementById('courses').addEventListener('click', function (e) {
+    var btn = e.target.closest('.reg[data-b]');
+    if (!btn) return;
+    var cid = Number(btn.getAttribute('data-c')), bid = Number(btn.getAttribute('data-b'));
+    var course = info.courses.filter(function (c) { return c.id === cid; })[0];
+    var batch = course ? course.batches.filter(function (b) { return b.id === bid; })[0] : null;
+    if (course && batch) openForm(course, batch);
+  });
+
+  // ---------- registration form ----------
+  var formModal = document.getElementById('formModal');
+  var doneModal = document.getElementById('doneModal');
+
+  fetch('/api/meta').then(function (r) { return r.json(); }).then(function (m) {
+    var sel = document.getElementById('f_district');
+    (m.districts || []).forEach(function (x) {
+      var o = document.createElement('option');
+      o.value = x; o.textContent = x;
+      sel.appendChild(o);
+    });
+  }).catch(function () {});
+
+  function openForm(course, batch) {
+    chosen = { course: course, batch: batch };
+    document.getElementById('chosen').innerHTML = '<b>' + esc(course.name) + '</b><br>Starts ' + esc(longDate(batch.start_date)) + ' · ' + esc(batch.time_label);
+    document.getElementById('f_time').value = batch.time_label;
+    document.getElementById('formMsg').textContent = '';
+    try {
+      var s = JSON.parse(localStorage.getItem('zm_student') || 'null');
+      if (s) {
+        document.getElementById('f_name').value = s.name || '';
+        document.getElementById('f_address').value = s.address || '';
+        document.getElementById('f_city').value = s.city || '';
+        document.getElementById('f_district').value = s.district || '';
+        document.getElementById('f_contact').value = s.contact || '';
+        document.getElementById('f_wa').value = s.wa || '';
+        document.getElementById('f_guardian').value = s.guardian || '';
+      }
+    } catch (e) {}
+    formModal.classList.add('show');
+    formModal.scrollTop = 0;
+  }
+  function closeForm() { formModal.classList.remove('show'); }
+  document.getElementById('formX').onclick = closeForm;
+  document.getElementById('doneX').onclick = function () { doneModal.classList.remove('show'); };
+  document.getElementById('doneClose').onclick = function () { doneModal.classList.remove('show'); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeForm(); });
+
+  function say(t) { document.getElementById('formMsg').textContent = t; }
+
+  document.getElementById('regForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!chosen) return;
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var phoneOk = /^\+?\d{9,12}$/;
+    var data = {
+      batch_id: chosen.batch.id,
+      full_name: v('f_name'), address: v('f_address'), city: v('f_city'), district: document.getElementById('f_district').value,
+      contact_no: v('f_contact'), age: v('f_age'), education: v('f_edu'), school: v('f_school'), occupation: v('f_occ'),
+      date_of_birth: v('f_dob'), marital_status: document.getElementById('f_marital').value,
+      whatsapp_no: v('f_wa'), guardian_no: v('f_guardian'), requests: v('f_req')
+    };
+    if (data.full_name.length < 2) return say('Please enter your name.');
+    if (data.address.length < 5) return say('Please enter your address.');
+    if (data.city.length < 2) return say('Please enter your city.');
+    if (!data.district) return say('Please choose your district.');
+    if (!phoneOk.test(data.contact_no.replace(/[\s-]/g, ''))) return say('Enter a valid contact number.');
+    if (!(Number(data.age) >= 8)) return say('Please enter your age.');
+    if (data.education.length < 2) return say('Please enter your education qualifications or status.');
+    if (!data.date_of_birth) return say('Please enter your date of birth.');
+    if (!data.marital_status) return say('Please choose your marital status.');
+    if (!phoneOk.test(data.whatsapp_no.replace(/[\s-]/g, ''))) return say('Enter a valid WhatsApp number.');
+    if (!phoneOk.test(data.guardian_no.replace(/[\s-]/g, ''))) return say('Enter a valid guardian number.');
+
+    var btn = document.getElementById('regBtn');
+    btn.disabled = true;
+    say('');
+    fetch('/api/classes/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        btn.disabled = false;
+        if (!res.ok) { say(res.message); load(); return; }
+        try { localStorage.setItem('zm_student', JSON.stringify({ name: data.full_name, address: data.address, city: data.city, district: data.district, contact: data.contact_no, wa: data.whatsapp_no, guardian: data.guardian_no })); } catch (err) {}
+        closeForm();
+        document.getElementById('regForm').reset();
+        showDone(res, data.full_name);
+        load();
+      })
+      .catch(function () { btn.disabled = false; say('Cannot reach the server. Please try again.'); });
+  });
+
+  function showDone(res, name) {
+    document.getElementById('doneSub').textContent = res.course + ' · starts ' + longDate(res.start_date) + ' · ' + res.time_label;
+    document.getElementById('doneFee').textContent = money(res.admission_fee);
+    document.getElementById('donePhone').textContent = res.zuha_phone;
+    var text = 'Hello Zuha, I am ' + name + '. I registered for ' + res.course + ' (starting ' + shortDate(res.start_date) + ', ' + res.time_label + '). I have paid the admission fee of ' + money(res.admission_fee) + '. My payment receipt is attached.';
+    document.getElementById('doneWa').href = 'https://wa.me/' + phoneDigits(res.zuha_phone) + '?text=' + encodeURIComponent(text);
+    doneModal.classList.add('show');
+    doneModal.scrollTop = 0;
+  }
+</script>
+
+</body>
+</html>

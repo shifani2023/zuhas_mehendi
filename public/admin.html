@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin: Products | Zuhas Mehendi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --night: #0b3025;
+    --emerald: #14513c;
+    --gold: #d4a84b;
+    --gold-dark: #b98a2c;
+    --gold-light: #f3dfa2;
+    --bg: #f1ede0;
+    --ink: #22302a;
+    --danger: #b3261e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Poppins', Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+
+  header { background: var(--night); border-bottom: 3px solid var(--gold); }
+  .top { max-width: 1300px; margin: 0 auto; padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .top h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--gold-light); }
+  .top h1 span { color: var(--gold); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin-left: 10px; font-family: 'Poppins', sans-serif; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .top nav a, .top nav button {
+    color: var(--gold-light); text-decoration: none; font-family: inherit; font-size: 0.88rem; background: none;
+    padding: 7px 16px; border: 1px solid rgba(243,223,162,0.5); border-radius: 30px; cursor: pointer; transition: 0.3s;
+  }
+  .top nav a:hover, .top nav button:hover { background: var(--gold); color: var(--night); }
+  .top nav a.on { background: var(--gold); color: var(--night); font-weight: 600; }
+  .who {
+    display: none; font-size: 0.85rem; font-weight: 500; padding: 7px 16px; border-radius: 30px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--night);
+  }
+
+  main { max-width: 1300px; margin: 0 auto; padding: 26px 22px 60px; }
+
+  .denied { max-width: 520px; margin: 60px auto; background: #fff; border-radius: 22px; padding: 40px 30px; text-align: center; border-top: 5px solid var(--gold); box-shadow: 0 14px 40px rgba(0,0,0,0.12); }
+  .denied h2 { font-family: 'Playfair Display', serif; color: var(--emerald); font-size: 1.8rem; margin-bottom: 10px; }
+  .denied p { color: #5b6a60; margin-bottom: 20px; }
+
+  .layout { display: grid; grid-template-columns: 420px 1fr; gap: 24px; align-items: start; }
+  .panel { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 8px 26px rgba(11,48,37,0.08); }
+  .panel h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.4rem; color: var(--emerald); margin-bottom: 4px; }
+  .panel .hint { font-size: 0.82rem; color: #6c7a70; margin-bottom: 18px; }
+  .formcard { position: sticky; top: 16px; border-top: 5px solid var(--gold); }
+  .formcard.editing { border-top-color: var(--emerald); }
+
+  .field { margin-bottom: 14px; }
+  .field > label { display: block; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; color: var(--emerald); font-weight: 500; margin-bottom: 5px; }
+  .field input[type=text], .field input[type=number], .field input[type=file], .field select, .field textarea {
+    width: 100%; padding: 11px 13px; font-family: inherit; font-size: 0.95rem; color: var(--ink);
+    border: 1.5px solid #e3d9bf; border-radius: 12px; background: #fffdf7; outline: none; transition: 0.25s;
+  }
+  .field textarea { resize: vertical; min-height: 84px; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,168,75,0.22); }
+  .preview { margin-top: 8px; width: 100%; max-height: 170px; object-fit: cover; border-radius: 12px; display: none; border: 2px solid var(--gold-light); }
+  .small { font-size: 0.78rem; color: #6c7a70; margin-top: 4px; }
+
+  /* ----- sizes ----- */
+  .sizebox { border: 1.5px solid #e3d9bf; border-radius: 14px; background: #fffdf7; padding: 12px; }
+  .all-row { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 500; color: var(--emerald); padding: 2px 4px 10px; border-bottom: 1px dashed #e3d9bf; margin-bottom: 10px; cursor: pointer; }
+  .size-head { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 8px; font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase; color: #6c7a70; margin-bottom: 6px; }
+  .size-row { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .size-row .tick { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--emerald); cursor: pointer; }
+  .size-row input[type=number] { padding: 9px 10px; font-size: 0.9rem; width: 100%; border: 1.5px solid #e3d9bf; border-radius: 12px; background: #fffdf7; font-family: inherit; outline: none; }
+  .size-row input[type=number]:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,168,75,0.22); }
+  .size-row input:disabled { background: #efeadb; color: #9aa59d; cursor: not-allowed; }
+  .sizehint { display: none; text-align: center; color: #6c7a70; font-size: 0.85rem; padding: 10px; }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--emerald); cursor: pointer; }
+  .custom { display: none; grid-template-columns: 1fr 80px auto; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e3d9bf; }
+  .custom input, .custom select { padding: 9px 10px; font-size: 0.9rem; font-family: inherit; border: 1.5px solid #e3d9bf; border-radius: 12px; background: #fff; outline: none; width: 100%; }
+  .custom button { border: 0; border-radius: 12px; padding: 0 14px; background: var(--emerald); color: var(--gold-light); font-family: inherit; font-size: 0.85rem; cursor: pointer; }
+
+  .btn { padding: 12px 22px; border: 0; border-radius: 30px; font-family: inherit; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: 0.3s; }
+  .btn-main { width: 100%; background: linear-gradient(135deg, var(--emerald), var(--night)); color: var(--gold-light); border-bottom: 3px solid var(--gold); }
+  .btn-main:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(11,48,37,0.3); }
+  .btn-main:disabled { opacity: 0.6; cursor: wait; transform: none; }
+  .btn-cancel { width: 100%; margin-top: 10px; background: #fff; color: var(--emerald); border: 1.5px solid var(--gold); display: none; }
+  #msg { min-height: 22px; margin-top: 12px; font-size: 0.9rem; text-align: center; }
+  #msg.good { color: #1b7a4b; }
+  #msg.bad { color: var(--danger); }
+
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 700px; }
+  th { text-align: left; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--emerald); padding: 10px 10px; border-bottom: 2px solid var(--gold); white-space: nowrap; }
+  td { padding: 12px 10px; border-bottom: 1px solid #efe7d2; font-size: 0.9rem; vertical-align: middle; }
+  tr:hover td { background: #fffaf0; }
+  .thumb { width: 54px; height: 54px; border-radius: 10px; background: var(--bg); overflow: hidden; display: grid; place-items: center; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  td .pname { font-weight: 500; color: var(--emerald); }
+  td .pcat { font-size: 0.78rem; color: #6c7a70; }
+  .szline { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 0.84rem; white-space: nowrap; }
+  .szline b { min-width: 52px; color: var(--emerald); }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 500; white-space: nowrap; }
+  .pill.ok { background: #e1f4e8; color: #1b7a4b; }
+  .pill.low { background: #fdeed8; color: #b8650b; }
+  .pill.out { background: #fbe0de; color: var(--danger); }
+  .pill.fast { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--night); }
+  .acts { white-space: nowrap; }
+  .acts button { border: 0; border-radius: 20px; padding: 7px 16px; font-family: inherit; font-size: 0.82rem; font-weight: 500; cursor: pointer; margin-right: 4px; transition: 0.25s; }
+  .acts .edit { background: var(--emerald); color: var(--gold-light); }
+  .acts .del { background: var(--danger); color: #fff; }
+  .acts button:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.2); }
+  .none { text-align: center; padding: 40px 10px; color: #6c7a70; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .formcard { position: static; }
+  }
+  @media (max-width: 520px) {
+    main { padding: 18px 12px 50px; }
+    .panel { padding: 18px; }
+    .size-row, .size-head { grid-template-columns: 76px 1fr 1fr; }
+    .top h1 span { display: block; margin: 2px 0 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <h1>Zuhas Mehendi <span>Admin Panel</span></h1>
+    <nav>
+      <span class="who" id="who"></span>
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="admin-orders.html">Orders</a>
+      <a href="admin.html" class="on">Products</a>
+      <a href="index.html">Home</a>
+      <button id="logout">Logout</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="denied" id="denied" style="display:none">
+    <h2>Admin only</h2>
+    <p id="deniedText">Please log in with the admin account to manage products.</p>
+    <a href="login.html" class="btn btn-main" style="display:inline-block; text-decoration:none; width:auto;">Go to Login</a>
+  </section>
+
+  <div class="layout" id="app" style="display:none">
+
+    <div class="panel formcard" id="formcard">
+      <h2 id="formTitle">Add a Product</h2>
+      <p class="hint" id="formHint">Fill in the details and press the button.</p>
+
+      <form id="pform" enctype="multipart/form-data">
+        <div class="field">
+          <label for="name">Product name</label>
+          <input id="name" name="name" type="text" maxlength="100" placeholder="e.g. Sifted Henna Powder" required>
+        </div>
+
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="">Choose a category</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="measure">Sold by</label>
+          <select id="measure" name="measure" required>
+            <option value="">Choose how it is sold</option>
+            <option value="solid">Solid, by weight (g / kg)</option>
+            <option value="liquid">Liquid, by volume (ml / l)</option>
+            <option value="size">By size (S / M / L)</option>
+            <option value="single">Single item (no size)</option>
+          </select>
+          <div class="small">Choosing a category fills this in for you. You can change it.</div>
+        </div>
+
+        <div class="field">
+          <label>Sizes, prices and stock</label>
+          <div class="sizebox">
+            <div class="sizehint" id="sizeHint">Choose how the product is sold first.</div>
+            <label class="all-row" id="allRow" style="display:none"><input type="checkbox" id="allSizes"> Select all sizes</label>
+            <div class="size-head"><span>Size</span><span>Price (Rs)</span><span>In stock</span></div>
+            <div id="sizeRows"></div>
+            <div class="custom" id="customBox">
+              <input type="number" id="customAmt" min="0.01" step="any" placeholder="Other size, e.g. 750">
+              <select id="customUnit"></select>
+              <button type="button" id="addCustom">+ Add</button>
+            </div>
+          </div>
+          <div class="small">Tick every size you sell. Each size has its own price and stock. Stock 0 shows “Out of stock” for that size.</div>
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" maxlength="1000" placeholder="Tell customers about this product…"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="image">Product image</label>
+          <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp">
+          <div class="small" id="imgNote">PNG, JPG or WEBP, up to 3 MB.</div>
+          <img id="preview" class="preview" alt="Preview">
+        </div>
+
+        <button type="submit" class="btn btn-main" id="saveBtn">Add Product</button>
+        <button type="button" class="btn btn-cancel" id="cancelBtn">Cancel editing</button>
+      </form>
+      <p id="msg"></p>
+    </div>
+
+    <div class="panel">
+      <h2>All Products <span id="total" style="font-size:0.9rem; color:#6c7a70; font-family:Poppins,sans-serif;"></span></h2>
+      <p class="hint">“Best Seller” appears automatically once 20 or more have been sold (all sizes together).</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Image</th><th>Product</th><th>Sizes, price and stock</th><th>Sold</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  var products = [];
+  var meta = { categories: [] };
+  var editingId = null;
+
+  var PRESETS = {
+    solid:  ['50g', '100g', '200g', '500g', '1kg'],
+    liquid: ['30ml', '50ml', '100ml', '200ml', '500ml', '1l'],
+    size:   ['S', 'M', 'L'],
+    single: ['Each']
+  };
+  var UNITS = { solid: ['g', 'kg'], liquid: ['ml', 'l'] };
+  var RULES = {
+    solid:  /^\d{1,4}(\.\d{1,2})?(g|kg)$/,
+    liquid: /^\d{1,4}(\.\d{1,2})?(ml|l)$/,
+    size:   /^(S|M|L)$/,
+    single: /^Each$/
+  };
+
+  var form = document.getElementById('pform');
+  var msg = document.getElementById('msg');
+  var saveBtn = document.getElementById('saveBtn');
+  var cancelBtn = document.getElementById('cancelBtn');
+  var preview = document.getElementById('preview');
+  var imageInput = document.getElementById('image');
+  var allSizes = document.getElementById('allSizes');
+  var measureSel = document.getElementById('measure');
+  var categorySel = document.getElementById('category');
+  var sizeBox = document.getElementById('sizeRows');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function money(n) {
+    return 'Rs ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+  function say(text, good) {
+    msg.textContent = text;
+    msg.className = good ? 'good' : 'bad';
+  }
+  function rank(label) {
+    if (label === 'Each') return 0;
+    if (label === 'S') return 1;
+    if (label === 'M') return 2;
+    if (label === 'L') return 3;
+    var m = /^([\d.]+)(g|kg|ml|l)$/.exec(label);
+    if (!m) return 1e12;
+    var n = parseFloat(m[1]);
+    return (m[2] === 'kg' || m[2] === 'l') ? n * 1000 : n;
+  }
+  function showSize(s) {
+    var m = /^([\d.]+)(g|kg|ml|l)$/.exec(s);
+    if (!m) return s;
+    return m[1] + ' ' + (m[2] === 'l' ? 'L' : m[2]);
+  }
+
+  // ---------- who is visiting? ----------
+  fetch('/me').then(function (r) { return r.json(); }).then(function (me) {
+    var who = document.getElementById('who');
+    if (me.loggedIn) {
+      who.textContent = '👤 ' + me.username + ' · ' + (me.role === 'admin' ? 'Admin' : 'Customer');
+      who.style.display = 'inline-block';
+    }
+    if (me.loggedIn && me.role === 'admin') {
+      document.getElementById('app').style.display = 'grid';
+      fetch('/api/meta').then(function (r) { return r.json(); }).then(function (m) {
+        meta = m;
+        m.categories.forEach(function (c) {
+          var o = document.createElement('option');
+          o.value = c.name; o.textContent = c.name;
+          categorySel.appendChild(o);
+        });
+        loadProducts();
+      });
+    } else {
+      document.getElementById('denied').style.display = 'block';
+      if (me.loggedIn) {
+        document.getElementById('deniedText').textContent =
+          'You are logged in as ' + me.username + ' (role: ' + me.role + '). This page is only for the admin. ' +
+          'If this account should be the admin, set its role in the database, then log out and log in again.';
+      }
+    }
+  }).catch(function () {
+    document.getElementById('denied').style.display = 'block';
+    document.getElementById('deniedText').textContent = 'Cannot reach the server. Is node server.js running?';
+  });
+
+  document.getElementById('logout').onclick = function () {
+    fetch('/logout', { method: 'POST' }).then(function () {
+      try { localStorage.removeItem('zm_user'); } catch (e) {}
+      window.location.href = 'index.html';
+    });
+  };
+
+  // ---------- size rows ----------
+  function makeRow(label, d) {
+    var on = !!d;
+    var row = document.createElement('div');
+    row.className = 'size-row';
+    row.setAttribute('data-size', label);
+    row.innerHTML =
+      '<label class="tick"><input type="checkbox" class="sz-on"' + (on ? ' checked' : '') + '> ' + esc(showSize(label)) + '</label>' +
+      '<input type="number" class="sz-price" min="1" step="0.01" placeholder="Rs" value="' + (d ? d.price : '') + '"' + (on ? '' : ' disabled') + '>' +
+      '<input type="number" class="sz-stock" min="0" step="1" placeholder="Qty" value="' + (d ? d.stock : '') + '"' + (on ? '' : ' disabled') + '>';
+    return row;
+  }
+
+  function syncAll() {
+    var rows = sizeBox.querySelectorAll('.size-row');
+    var ticked = sizeBox.querySelectorAll('.sz-on:checked').length;
+    allSizes.checked = rows.length > 0 && ticked === rows.length;
+  }
+
+  // read the ticked rows (used for saving, and to keep typed values when the unit type changes)
+  function readRows() {
+    var out = [];
+    sizeBox.querySelectorAll('.size-row').forEach(function (row) {
+      if (!row.querySelector('.sz-on').checked) return;
+      out.push({
+        pack_size: row.getAttribute('data-size'),
+        price: row.querySelector('.sz-price').value,
+        stock: row.querySelector('.sz-stock').value
+      });
+    });
+    return out;
+  }
+
+  function renderRows(measure, variants) {
+    var data = {};
+    (variants || []).forEach(function (v) { data[v.pack_size] = v; });
+    sizeBox.innerHTML = '';
+
+    var customBox = document.getElementById('customBox');
+    var allRow = document.getElementById('allRow');
+    var hint = document.getElementById('sizeHint');
+
+    if (!measure) {
+      hint.style.display = 'block';
+      customBox.style.display = 'none';
+      allRow.style.display = 'none';
+      allSizes.checked = false;
+      return;
+    }
+    hint.style.display = 'none';
+
+    var labels = PRESETS[measure].slice();
+    Object.keys(data).forEach(function (l) {
+      if (labels.indexOf(l) === -1 && RULES[measure].test(l)) labels.push(l);
+    });
+    labels.sort(function (a, b) { return rank(a) - rank(b); });
+    labels.forEach(function (l) {
+      var d = data[l];
+      if (!d && measure === 'single') d = { price: '', stock: '' };   // a single item is always ticked
+      sizeBox.appendChild(makeRow(l, d));
+    });
+
+    if (UNITS[measure]) {
+      var sel = document.getElementById('customUnit');
+      sel.innerHTML = '';
+      UNITS[measure].forEach(function (u) {
+        var o = document.createElement('option');
+        o.value = u; o.textContent = u === 'l' ? 'L' : u;
+        sel.appendChild(o);
+      });
+      customBox.style.display = 'grid';
+    } else {
+      customBox.style.display = 'none';
+    }
+    allRow.style.display = measure === 'single' ? 'none' : 'flex';
+    syncAll();
+  }
+
+  sizeBox.addEventListener('change', function (e) {
+    if (!e.target.classList.contains('sz-on')) return;
+    var row = e.target.closest('.size-row');
+    var on = e.target.checked;
+    row.querySelector('.sz-price').disabled = !on;
+    row.querySelector('.sz-stock').disabled = !on;
+    if (on) row.querySelector('.sz-price').focus();
+    syncAll();
+  });
+
+  allSizes.addEventListener('change', function () {
+    sizeBox.querySelectorAll('.size-row').forEach(function (row) {
+      row.querySelector('.sz-on').checked = allSizes.checked;
+      row.querySelector('.sz-price').disabled = !allSizes.checked;
+      row.querySelector('.sz-stock').disabled = !allSizes.checked;
+    });
+  });
+
+  // choosing a category suggests how it is sold
+  categorySel.addEventListener('change', function () {
+    if (editingId || measureSel.value) return;
+    var c = meta.categories.filter(function (x) { return x.name === categorySel.value; })[0];
+    if (c) { measureSel.value = c.measure; renderRows(c.measure, null); }
+  });
+
+  // changing "Sold by" keeps any values that still fit
+  measureSel.addEventListener('change', function () {
+    var m = measureSel.value;
+    var keep = readRows().filter(function (v) { return m && RULES[m].test(v.pack_size); });
+    renderRows(m, keep);
+  });
+
+  // add a custom size such as 750 g or 2 l
+  document.getElementById('addCustom').onclick = function () {
+    var m = measureSel.value;
+    if (!UNITS[m]) return;
+    var amt = parseFloat(document.getElementById('customAmt').value);
+    var label = amt + document.getElementById('customUnit').value;
+    if (!(amt > 0) || !RULES[m].test(label)) { say('Enter a size like 750 and choose the unit.', false); return; }
+    msg.textContent = '';
+
+    var found = null;
+    sizeBox.querySelectorAll('.size-row').forEach(function (r) { if (r.getAttribute('data-size') === label) found = r; });
+    if (found) {
+      var cb = found.querySelector('.sz-on');
+      cb.checked = true;
+      cb.dispatchEvent(new Event('change', { bubbles: true }));
+    } else {
+      var row = makeRow(label, { price: '', stock: '' });
+      sizeBox.appendChild(row);
+      var rows = Array.prototype.slice.call(sizeBox.querySelectorAll('.size-row'));
+      rows.sort(function (a, b) { return rank(a.getAttribute('data-size')) - rank(b.getAttribute('data-size')); });
+      rows.forEach(function (r) { sizeBox.appendChild(r); });
+      row.querySelector('.sz-price').focus();
+      syncAll();
+    }
+    document.getElementById('customAmt').value = '';
+  };
+
+  // ---------- product list ----------
+  function loadProducts() {
+    fetch('/api/products').then(function (r) { return r.json(); }).then(function (list) {
+      products = Array.isArray(list) ? list : [];
+      renderList();
+    });
+  }
+
+  function renderList() {
+    document.getElementById('total').textContent = '(' + products.length + ')';
+    var body = document.getElementById('rows');
+    if (products.length === 0) {
+      body.innerHTML = '<tr><td colspan="5" class="none">No products yet. Add your first product using the form.</td></tr>';
+      return;
+    }
+    body.innerHTML = products.map(function (p) {
+      var sizes = p.variants.map(function (v) {
+        var status = v.stock <= 0 ? '<span class="pill out">Out of stock</span>'
+                   : v.stock <= 5 ? '<span class="pill low">Low: ' + v.stock + '</span>'
+                   : '<span class="pill ok">' + v.stock + ' in stock</span>';
+        return '<div class="szline"><b>' + esc(showSize(v.pack_size)) + '</b> ' + money(v.price) + ' ' + status + '</div>';
+      }).join('') || '<span class="pill out">No sizes</span>';
+      return '<tr>' +
+        '<td><div class="thumb">' + (p.image ? '<img src="' + esc(p.image) + '" alt="">' : '🌿') + '</div></td>' +
+        '<td><div class="pname">' + esc(p.name) + '</div><div class="pcat">' + esc(p.category) + '</div></td>' +
+        '<td>' + sizes + '</td>' +
+        '<td>' + p.sold + (p.fast_moving ? '<br><span class="pill fast">★ Best Seller</span>' : '') + '</td>' +
+        '<td class="acts"><button class="edit" data-act="edit" data-id="' + p.id + '">Edit</button>' +
+        '<button class="del" data-act="del" data-id="' + p.id + '">Delete</button></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  document.getElementById('rows').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-act]');
+    if (!t) return;
+    var id = Number(t.getAttribute('data-id'));
+    var p = products.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+
+    if (t.getAttribute('data-act') === 'edit') startEdit(p);
+
+    if (t.getAttribute('data-act') === 'del') {
+      if (!confirm('Delete "' + p.name + '" and all its sizes? This cannot be undone.')) return;
+      fetch('/api/products/' + id, { method: 'DELETE' })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          say(res.message, res.ok);
+          if (editingId === id) resetForm();
+          loadProducts();
+        });
+    }
+  });
+
+  // ---------- add / edit ----------
+  function startEdit(p) {
+    editingId = p.id;
+    document.getElementById('name').value = p.name;
+    categorySel.value = p.category;
+    measureSel.value = p.measure;
+    document.getElementById('description').value = p.description || '';
+    renderRows(p.measure, p.variants);
+
+    imageInput.value = '';
+    if (p.image) { preview.src = p.image; preview.style.display = 'block'; } else { preview.style.display = 'none'; }
+    document.getElementById('imgNote').textContent = 'Leave empty to keep the current image.';
+    document.getElementById('formTitle').textContent = 'Edit Product';
+    document.getElementById('formHint').textContent = 'Change what you need, then save. Update the stock when you restock.';
+    document.getElementById('formcard').classList.add('editing');
+    saveBtn.textContent = 'Save Changes';
+    cancelBtn.style.display = 'block';
+    msg.textContent = '';
+    document.getElementById('formcard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function resetForm() {
+    editingId = null;
+    form.reset();
+    renderRows('', null);
+    preview.style.display = 'none';
+    document.getElementById('imgNote').textContent = 'PNG, JPG or WEBP, up to 3 MB.';
+    document.getElementById('formTitle').textContent = 'Add a Product';
+    document.getElementById('formHint').textContent = 'Fill in the details and press the button.';
+    document.getElementById('formcard').classList.remove('editing');
+    saveBtn.textContent = 'Add Product';
+    cancelBtn.style.display = 'none';
+  }
+  cancelBtn.onclick = function () { resetForm(); msg.textContent = ''; };
+
+  imageInput.addEventListener('change', function () {
+    var f = imageInput.files[0];
+    if (f) { preview.src = URL.createObjectURL(f); preview.style.display = 'block'; }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.textContent = '';
+
+    if (!measureSel.value) { say('Choose how this product is sold.', false); return; }
+    var variants = readRows();
+    if (variants.length === 0) { say('Tick at least one size.', false); return; }
+    for (var i = 0; i < variants.length; i++) {
+      var v = variants[i];
+      if (!v.price || Number(v.price) <= 0) { say('Enter a price for ' + showSize(v.pack_size) + '.', false); return; }
+      if (v.stock === '' || Number(v.stock) < 0) { say('Enter the stock for ' + showSize(v.pack_size) + ' (0 or more).', false); return; }
+    }
+
+    saveBtn.disabled = true;
+    var fd = new FormData(form);
+    fd.append('variants', JSON.stringify(variants));
+
+    var url = editingId ? '/api/products/' + editingId : '/api/products';
+    fetch(url, { method: editingId ? 'PUT' : 'POST', body: fd })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        say(res.message, res.ok);
+        saveBtn.disabled = false;
+        if (res.ok) { resetForm(); say(res.message, true); loadProducts(); }
+      })
+      .catch(function () {
+        say('Cannot reach the server. Is node server.js running?', false);
+        saveBtn.disabled = false;
+      });
+  });
+
+  renderRows('', null);
+</script>
+
+</body>
+</html>

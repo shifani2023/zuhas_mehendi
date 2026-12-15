@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin: Orders | Zuhas Mehendi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --night: #0b3025;
+    --emerald: #14513c;
+    --gold: #d4a84b;
+    --gold-light: #f3dfa2;
+    --bg: #f1ede0;
+    --sand: #f7f0dc;
+    --ink: #22302a;
+    --danger: #b3261e;
+    --wa: #1da851;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Poppins', Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+
+  header { background: var(--night); border-bottom: 3px solid var(--gold); }
+  .top { max-width: 1400px; margin: 0 auto; padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .top h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--gold-light); }
+  .top h1 span { color: var(--gold); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin-left: 10px; font-family: 'Poppins', sans-serif; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .top nav a, .top nav button {
+    color: var(--gold-light); text-decoration: none; font-family: inherit; font-size: 0.88rem; background: none;
+    padding: 7px 16px; border: 1px solid rgba(243,223,162,0.5); border-radius: 30px; cursor: pointer; transition: 0.3s;
+  }
+  .top nav a:hover, .top nav button:hover { background: var(--gold); color: var(--night); }
+  .top nav a.on { background: var(--gold); color: var(--night); font-weight: 600; }
+  .who { display: none; font-size: 0.85rem; font-weight: 500; padding: 7px 16px; border-radius: 30px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--night); }
+
+  main { max-width: 1400px; margin: 0 auto; padding: 26px 22px 60px; }
+
+  .denied { max-width: 520px; margin: 60px auto; background: #fff; border-radius: 22px; padding: 40px 30px; text-align: center; border-top: 5px solid var(--gold); box-shadow: 0 14px 40px rgba(0,0,0,0.12); }
+  .denied h2 { font-family: 'Playfair Display', serif; color: var(--emerald); font-size: 1.8rem; margin-bottom: 10px; }
+  .denied p { color: #5b6a60; margin-bottom: 20px; }
+  .btn-go { display: inline-block; text-decoration: none; padding: 12px 26px; border-radius: 30px; background: linear-gradient(135deg, var(--emerald), var(--night)); color: var(--gold-light); border-bottom: 3px solid var(--gold); }
+
+  .panel { background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 8px 26px rgba(11,48,37,0.08); border-top: 5px solid var(--gold); margin-bottom: 26px; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .head h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--emerald); }
+  .head p { font-size: 0.82rem; color: #6c7a70; }
+  .count { background: var(--gold); color: var(--night); border-radius: 20px; padding: 1px 11px; font-size: 0.85rem; font-weight: 600; margin-left: 6px; font-family: 'Poppins', sans-serif; }
+  .ghost { border: 1.5px solid var(--gold); background: #fff; color: var(--emerald); border-radius: 30px; padding: 8px 18px; font-family: inherit; font-size: 0.85rem; cursor: pointer; }
+  .ghost:hover { background: var(--sand); }
+
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 900px; }
+  th { text-align: left; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--emerald); padding: 10px; border-bottom: 2px solid var(--gold); white-space: nowrap; }
+  td { padding: 14px 10px; border-bottom: 1px solid #efe7d2; font-size: 0.88rem; vertical-align: top; }
+  tr:hover td { background: #fffaf0; }
+  .oid { font-weight: 600; color: var(--emerald); font-size: 1.05rem; }
+  .date { font-size: 0.76rem; color: #6c7a70; }
+  .age { display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; background: #e1f4e8; color: #1b7a4b; }
+  .age.warn { background: #fdeed8; color: #b8650b; }
+  .age.late { background: #fbe0de; color: var(--danger); }
+  .cname { font-weight: 600; color: var(--emerald); }
+  .addr { color: #5b6a60; font-size: 0.84rem; margin: 2px 0; }
+  .tel a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--gold); }
+  ul.items { list-style: none; }
+  ul.items li { padding: 2px 0; font-size: 0.85rem; }
+  ul.items b { color: var(--emerald); }
+  .amt div { display: flex; justify-content: space-between; gap: 14px; font-size: 0.84rem; color: #5b6a60; }
+  .amt .tot { color: var(--emerald); font-weight: 600; font-size: 0.95rem; border-top: 1px solid #e3d9bf; margin-top: 3px; padding-top: 3px; }
+
+  .pill { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
+  .pill.pending { background: #fdeed8; color: #b8650b; }
+  .pill.paid { background: #dcebf9; color: #1c5d99; }
+
+  .acts { display: flex; flex-direction: column; gap: 6px; min-width: 190px; }
+  .acts button { border: 0; border-radius: 20px; padding: 8px 14px; font-family: inherit; font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: 0.25s; text-align: center; }
+  .acts button:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.2); }
+  .acts button:disabled { opacity: 0.5; cursor: wait; transform: none; box-shadow: none; }
+  .b-paid { background: #1c5d99; color: #fff; }
+  .b-sent { background: var(--emerald); color: var(--gold-light); }
+  .b-cancel { background: var(--danger); color: #fff; }
+  .b-wa { background: var(--wa); color: #fff; }
+
+  .none { text-align: center; padding: 40px 10px; color: #6c7a70; }
+  #msg { min-height: 22px; margin-top: 12px; font-size: 0.9rem; text-align: center; }
+  #msg.good { color: #1b7a4b; }
+  #msg.bad { color: var(--danger); }
+
+  /* ----- the Orders Book ----- */
+  .book { border-top-color: var(--emerald); }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .tools input[type=search], .tools select {
+    padding: 11px 16px; border: 1.5px solid #e3d9bf; border-radius: 30px; background: #fffdf7;
+    font-family: inherit; font-size: 0.92rem; color: var(--ink); outline: none;
+  }
+  .tools input[type=search] { width: min(380px, 100%); }
+  .tools input:focus, .tools select:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,168,75,0.22); }
+  .book table { min-width: 800px; }
+  .book td { padding: 10px; }
+  tr.dayrow td { background: var(--sand); border-top: 2px solid var(--gold); border-bottom: 1px solid #e3d9bf; font-weight: 600; color: var(--emerald); font-size: 0.86rem; padding: 9px 10px; }
+  tr.dayrow td span { float: right; font-weight: 500; color: #5b6a60; }
+  .rno { font-weight: 600; color: var(--emerald); white-space: nowrap; }
+  .sum { font-size: 0.84rem; color: #3f4d45; }
+  .sum .fin { margin-top: 3px; padding-top: 3px; border-top: 1px dotted #d9cdae; color: var(--emerald); font-weight: 600; }
+  .nt { border: 0; background: var(--wa); color: #fff; border-radius: 50%; width: 34px; height: 34px; cursor: pointer; font-size: 0.95rem; }
+  .nt:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.2); }
+
+  details.panel summary { cursor: pointer; font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; color: var(--emerald); }
+  details.panel[open] summary { margin-bottom: 14px; }
+  details.panel table { min-width: 640px; }
+  details.panel td { padding: 9px 10px; }
+
+  @media (max-width: 520px) {
+    main { padding: 18px 12px 50px; }
+    .panel { padding: 16px; }
+    .top h1 span { display: block; margin: 2px 0 0; }
+  }
+
+  /* printing: only the Orders Book is printed */
+  @media print {
+    header, #prepPanel, #cancelPanel, .noprint, .denied { display: none !important; }
+    body { background: #fff; }
+    main { padding: 0; }
+    .panel { box-shadow: none; border: 0; padding: 0; }
+    .tablewrap { overflow: visible; }
+    .book table { min-width: 0; font-size: 11px; }
+    .nt, .book th:last-child, .book td:last-child { display: none; }
+    tr { break-inside: avoid; }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <h1>Zuhas Mehendi <span>Admin Panel</span></h1>
+    <nav>
+      <span class="who" id="who"></span>
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="admin-orders.html" class="on">Orders</a>
+      <a href="admin.html">Products</a>
+      <a href="products.html">View Shop</a>
+      <a href="index.html">Home</a>
+      <button id="logout">Logout</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="denied" id="denied" style="display:none">
+    <h2>Admin only</h2>
+    <p id="deniedText">Please log in with the admin account to see the orders.</p>
+    <a href="login.html" class="btn-go">Go to Login</a>
+  </section>
+
+  <div id="app" style="display:none">
+
+    <!-- 1. ORDERS TO PREPARE -->
+    <section class="panel" id="prepPanel">
+      <div class="head">
+        <div>
+          <h2>Orders to prepare <span class="count" id="prepCount">0</span></h2>
+          <p>Oldest first. Check the payment, prepare the order, send the WhatsApp message, then press Sent. Sent orders move to the Orders Book below.</p>
+        </div>
+        <button class="ghost" id="refresh">↻ Refresh</button>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Receipt</th><th>Customer and delivery</th><th>Items</th><th>Amount</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="prepRows"></tbody>
+        </table>
+      </div>
+      <p id="msg"></p>
+    </section>
+
+    <!-- 2. THE ORDERS BOOK -->
+    <section class="panel book" id="bookPanel">
+      <div class="head">
+        <div>
+          <h2>Orders Book <span class="count" id="bookCount">0</span></h2>
+          <p>Every sent order, saved by date like the pages of a book. Search by receipt number or customer name.</p>
+        </div>
+        <button class="ghost noprint" id="printBtn">🖨 Print this page</button>
+      </div>
+      <div class="tools noprint">
+        <input type="search" id="q" placeholder="Search receipt no (R-000006) or customer name…">
+        <select id="order">
+          <option value="old">Oldest first (like a book)</option>
+          <option value="new">Newest first</option>
+        </select>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Date sent</th><th>Receipt no</th><th>Receipt summary</th><th>Customer</th><th></th></tr>
+          </thead>
+          <tbody id="bookRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. CANCELLED -->
+    <details class="panel" id="cancelPanel">
+      <summary>Cancelled orders <span class="count" id="cancelCount">0</span></summary>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Cancelled on</th><th>Receipt no</th><th>Customer</th><th>Items</th><th>Total</th></tr></thead>
+          <tbody id="cancelRows"></tbody>
+        </table>
+      </div>
+    </details>
+
+  </div>
+</main>
+
+<script>
+  var prep = [];
+  var cancelled = [];
+  var book = [];
+  var STATUS = { pending: 'Awaiting payment', paid: 'Paid' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function money(n) {
+    return 'Rs ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+  function showSize(s) {
+    if (s === 'Each') return '';
+    var m = /^([\d.]+)(g|kg|ml|l)$/.exec(s);
+    if (!m) return s;
+    return m[1] + ' ' + (m[2] === 'l' ? 'L' : m[2]);
+  }
+  function itemText(i) {
+    var sz = showSize(i.pack_size);
+    return i.qty + ' × ' + i.product_name + (sz ? ' (' + sz + ')' : '');
+  }
+  function fmtDateTime(d) {
+    return new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+  function fmtDate(d) {
+    return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function fmtLong(d) {
+    return new Date(d).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function dayKey(d) {
+    var x = new Date(d);
+    return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate();
+  }
+  function ageDays(d) {
+    return Math.floor((Date.now() - new Date(d).getTime()) / 86400000);
+  }
+  function say(text, good) {
+    var m = document.getElementById('msg');
+    m.textContent = text;
+    m.className = good ? 'good' : 'bad';
+  }
+
+  // ---------- who is visiting? ----------
+  fetch('/me').then(function (r) { return r.json(); }).then(function (me) {
+    var who = document.getElementById('who');
+    if (me.loggedIn) {
+      who.textContent = '👤 ' + me.username + ' · ' + (me.role === 'admin' ? 'Admin' : 'Customer');
+      who.style.display = 'inline-block';
+    }
+    if (me.loggedIn && me.role === 'admin') {
+      document.getElementById('app').style.display = 'block';
+      loadPrep();
+      loadBook();
+      setInterval(loadPrep, 30000);
+    } else {
+      document.getElementById('denied').style.display = 'block';
+      if (me.loggedIn) {
+        document.getElementById('deniedText').textContent = 'You are logged in as ' + me.username + '. This page is only for the admin.';
+      }
+    }
+  }).catch(function () {
+    document.getElementById('denied').style.display = 'block';
+    document.getElementById('deniedText').textContent = 'Cannot reach the server. Is node server.js running?';
+  });
+
+  document.getElementById('logout').onclick = function () {
+    fetch('/logout', { method: 'POST' }).then(function () {
+      try { localStorage.removeItem('zm_user'); } catch (e) {}
+      window.location.href = 'index.html';
+    });
+  };
+  document.getElementById('refresh').onclick = function () { loadPrep(); loadBook(); };
+  document.getElementById('printBtn').onclick = function () { window.print(); };
+
+  // ---------- WhatsApp messages ----------
+  function waNumber(phone) {
+    var d = String(phone).replace(/\D/g, '');
+    if (d.indexOf('0') === 0) d = '94' + d.slice(1);
+    else if (d.indexOf('94') !== 0 && d.length === 9) d = '94' + d;
+    return d;
+  }
+
+  function readyText(o) {
+    var lines = [];
+    lines.push('Hello ' + o.customer_name + ' 🌿');
+    lines.push('Your Zuhas Mehendi order is ready! ✅');
+    lines.push('');
+    lines.push('RECEIPT ' + o.receipt_no);
+    lines.push('------------------------');
+    o.items.forEach(function (i) {
+      lines.push(itemText(i) + ': ' + money(i.unit_price * i.qty));
+    });
+    lines.push('------------------------');
+    lines.push('Items: ' + money(o.subtotal));
+    lines.push('Delivery: ' + money(o.delivery_fee));
+    lines.push('Total: ' + money(o.total));
+    lines.push('');
+    lines.push('Your order will be posted within 2-3 working days (weekends and holidays not counted).');
+    lines.push('Thank you! 🌿 Zuhas Mehendi');
+    return lines.join('\n');
+  }
+  function postedText(o) {
+    return 'Hello ' + o.customer_name + ' 🌿\n' +
+           'Your Zuhas Mehendi order ' + o.receipt_no + ' has been posted today. 📦\n' +
+           'Please keep your phone on, the delivery person may call you. Thank you for shopping with us!';
+  }
+  function openWhatsApp(phone, text) {
+    window.open('https://wa.me/' + waNumber(phone) + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  }
+
+  // ---------- 1. orders to prepare ----------
+  function loadPrep() {
+    fetch('/api/admin/orders').then(function (r) { return r.json(); }).then(function (list) {
+      list = Array.isArray(list) ? list : [];
+      prep = list.filter(function (o) { return o.status === 'pending' || o.status === 'paid'; });
+      cancelled = list.filter(function (o) { return o.status === 'cancelled'; });
+      renderPrep();
+      renderCancelled();
+    });
+  }
+
+  function renderPrep() {
+    document.getElementById('prepCount').textContent = prep.length;
+    var body = document.getElementById('prepRows');
+    if (prep.length === 0) {
+      body.innerHTML = '<tr><td colspan="6" class="none">🎉 Nothing to prepare right now.</td></tr>';
+      return;
+    }
+    body.innerHTML = prep.map(function (o) {
+      var items = o.items.map(function (i) {
+        return '<li><b>' + i.qty + ' ×</b> ' + esc(i.product_name) + (showSize(i.pack_size) ? ' (' + esc(showSize(i.pack_size)) + ')' : '') + '</li>';
+      }).join('');
+
+      var d = ageDays(o.created_at);
+      var age = d >= 2 ? '<span class="age late">Waiting ' + d + ' days</span>'
+              : d === 1 ? '<span class="age warn">Waiting 1 day</span>'
+              : '<span class="age">New today</span>';
+
+      var buttons = '';
+      if (o.status === 'pending') buttons += '<button class="b-paid" data-act="paid" data-id="' + o.id + '">✓ Payment received</button>';
+      buttons += '<button class="b-sent" data-act="sent" data-id="' + o.id + '">📦 Sent</button>';
+      buttons += '<button class="b-wa" data-act="wa" data-id="' + o.id + '">💬 WhatsApp: ready + receipt</button>';
+      buttons += '<button class="b-cancel" data-act="cancel" data-id="' + o.id + '">✕ Cancel order</button>';
+
+      return '<tr>' +
+        '<td><div class="oid">' + esc(o.receipt_no) + '</div><div class="date">' + esc(fmtDateTime(o.created_at)) + '</div>' + age + '</td>' +
+        '<td><div class="cname">' + esc(o.customer_name) + '</div>' +
+          '<div class="addr">' + esc(o.address) + '<br>' + esc(o.city) + ', ' + esc(o.district) + '</div>' +
+          '<div class="tel">📞 <a href="tel:' + esc(o.phone1) + '">' + esc(o.phone1) + '</a> · <a href="tel:' + esc(o.phone2) + '">' + esc(o.phone2) + '</a></div></td>' +
+        '<td><ul class="items">' + items + '</ul></td>' +
+        '<td class="amt"><div><span>Items</span><span>' + money(o.subtotal) + '</span></div>' +
+          '<div><span>Delivery</span><span>' + money(o.delivery_fee) + '</span></div>' +
+          '<div class="tot"><span>Total</span><span>' + money(o.total) + '</span></div></td>' +
+        '<td><span class="pill ' + o.status + '">' + STATUS[o.status] + '</span></td>' +
+        '<td><div class="acts">' + buttons + '</div></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  document.getElementById('prepRows').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-act]');
+    if (!t) return;
+    var id = Number(t.getAttribute('data-id'));
+    var act = t.getAttribute('data-act');
+    var o = prep.filter(function (x) { return x.id === id; })[0];
+    if (!o) return;
+
+    if (act === 'wa') { openWhatsApp(o.phone1, readyText(o)); return; }
+    if (act === 'sent' && o.status === 'pending' &&
+        !confirm(o.receipt_no + ' is not marked as paid yet. Have you checked the payment? Mark it as sent anyway?')) return;
+    if (act === 'cancel' &&
+        !confirm('Cancel order ' + o.receipt_no + '? The items will go back into stock.')) return;
+
+    t.disabled = true;
+    fetch('/api/admin/orders/' + id + '/status', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: act })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      say(res.message, res.ok);
+      loadPrep();
+      loadBook();
+    }).catch(function () {
+      say('Cannot reach the server. Is node server.js running?', false);
+      t.disabled = false;
+    });
+  });
+
+  // ---------- 2. the Orders Book ----------
+  var searchTimer;
+  document.getElementById('q').addEventListener('input', function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(loadBook, 300);
+  });
+  document.getElementById('order').addEventListener('change', renderBook);
+
+  function loadBook() {
+    var q = document.getElementById('q').value.trim();
+    fetch('/api/admin/ledger?q=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (list) {
+      book = Array.isArray(list) ? list : [];
+      renderBook();
+    });
+  }
+
+  function renderBook() {
+    var list = book.slice();
+    if (document.getElementById('order').value === 'new') list.reverse();
+    document.getElementById('bookCount').textContent = list.length;
+    var body = document.getElementById('bookRows');
+    if (list.length === 0) {
+      body.innerHTML = '<tr><td colspan="5" class="none">' +
+        (document.getElementById('q').value.trim() ? 'No sent order matches your search.' : 'No orders have been sent yet. When you press Sent, the order is saved here.') + '</td></tr>';
+      return;
+    }
+
+    // group by the day the order was sent
+    var days = [], index = {};
+    list.forEach(function (o) {
+      var k = dayKey(o.sent_at);
+      if (index[k] === undefined) { index[k] = days.length; days.push({ date: o.sent_at, orders: [] }); }
+      days[index[k]].orders.push(o);
+    });
+
+    body.innerHTML = days.map(function (day) {
+      var total = day.orders.reduce(function (s, o) { return s + o.total; }, 0);
+      var head = '<tr class="dayrow"><td colspan="5">' + esc(fmtLong(day.date)) +
+        '<span>' + day.orders.length + (day.orders.length === 1 ? ' order' : ' orders') + ' · ' + money(total) + '</span></td></tr>';
+      var rows = day.orders.map(function (o) {
+        var lines = o.items.map(function (i) { return '<div>' + esc(itemText(i)) + '</div>'; }).join('');
+        return '<tr>' +
+          '<td>' + esc(fmtDate(o.sent_at)) + '<div class="date">' + esc(new Date(o.sent_at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + '</div></td>' +
+          '<td class="rno">' + esc(o.receipt_no) + '</td>' +
+          '<td class="sum">' + lines + '<div class="fin">Delivery ' + money(o.delivery_fee) + ' · Total ' + money(o.total) + '</div></td>' +
+          '<td><div class="cname">' + esc(o.customer_name) + '</div></td>' +
+          '<td><button class="nt" title="WhatsApp: order posted" data-nt="' + o.id + '">💬</button></td>' +
+        '</tr>';
+      }).join('');
+      return head + rows;
+    }).join('');
+  }
+
+  document.getElementById('bookRows').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-nt]');
+    if (!t) return;
+    var id = Number(t.getAttribute('data-nt'));
+    var o = book.filter(function (x) { return x.id === id; })[0];
+    if (o) openWhatsApp(o.phone1, postedText(o));
+  });
+
+  // ---------- 3. cancelled ----------
+  function renderCancelled() {
+    document.getElementById('cancelCount').textContent = cancelled.length;
+    var body = document.getElementById('cancelRows');
+    if (cancelled.length === 0) {
+      body.innerHTML = '<tr><td colspan="5" class="none">No cancelled orders.</td></tr>';
+      return;
+    }
+    body.innerHTML = cancelled.map(function (o) {
+      return '<tr>' +
+        '<td>' + esc(fmtDateTime(o.cancelled_at)) + '</td>' +
+        '<td class="rno">' + esc(o.receipt_no) + '</td>' +
+        '<td>' + esc(o.customer_name) + '</td>' +
+        '<td>' + o.items.map(function (i) { return esc(itemText(i)); }).join(', ') + '</td>' +
+        '<td>' + money(o.total) + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+</script>
+
+</body>
+</html>

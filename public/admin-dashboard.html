@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin: Dashboard | Zuhas Mehendi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --night: #0b3025;
+    --emerald: #14513c;
+    --gold: #d4a84b;
+    --gold-dark: #b98a2c;
+    --gold-light: #f3dfa2;
+    --bg: #f1ede0;
+    --sand: #f7f0dc;
+    --ink: #22302a;
+    --danger: #b3261e;
+    --good: #1b7a4b;
+    --warn: #b8650b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Poppins', Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+
+  header { background: var(--night); border-bottom: 3px solid var(--gold); }
+  .top { max-width: 1200px; margin: 0 auto; padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .top h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--gold-light); }
+  .top h1 span { color: var(--gold); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin-left: 10px; font-family: 'Poppins', sans-serif; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .top nav a, .top nav button { color: var(--gold-light); text-decoration: none; font-family: inherit; font-size: 0.88rem; background: none; padding: 7px 16px; border: 1px solid rgba(243,223,162,0.5); border-radius: 30px; cursor: pointer; transition: 0.3s; }
+  .top nav a:hover, .top nav button:hover { background: var(--gold); color: var(--night); }
+  .top nav a.on { background: var(--gold); color: var(--night); font-weight: 600; }
+  .who { display: none; font-size: 0.85rem; font-weight: 500; padding: 7px 16px; border-radius: 30px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--night); }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 26px 22px 60px; }
+  .denied { max-width: 520px; margin: 60px auto; background: #fff; border-radius: 22px; padding: 40px 30px; text-align: center; border-top: 5px solid var(--gold); box-shadow: 0 14px 40px rgba(0,0,0,0.12); }
+  .denied h2 { font-family: 'Playfair Display', serif; color: var(--emerald); font-size: 1.8rem; margin-bottom: 10px; }
+  .denied p { color: #5b6a60; margin-bottom: 20px; }
+  .btn-go { display: inline-block; text-decoration: none; padding: 12px 26px; border-radius: 30px; background: linear-gradient(135deg, var(--emerald), var(--night)); color: var(--gold-light); border-bottom: 3px solid var(--gold); }
+
+  .title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 20px; }
+  .title h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; color: var(--emerald); line-height: 1.1; }
+  .title p { color: #5b6a60; font-size: 0.88rem; }
+  .title .btns { display: flex; gap: 8px; }
+  .ghost { border: 1.5px solid var(--gold); background: #fff; color: var(--emerald); border-radius: 30px; padding: 8px 18px; font-family: inherit; font-size: 0.85rem; cursor: pointer; }
+  .ghost:hover { background: var(--sand); }
+
+  .panel { background: #fff; border-radius: 20px; padding: 22px; box-shadow: 0 8px 26px rgba(11,48,37,0.08); border-top: 5px solid var(--gold); margin-bottom: 22px; }
+  .panel h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; color: var(--emerald); }
+  .panel .sub { font-size: 0.82rem; color: #6c7a70; margin: 2px 0 14px; }
+  .phead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .link { color: var(--emerald); font-size: 0.84rem; font-weight: 500; text-decoration: none; border-bottom: 1.5px solid var(--gold); }
+
+  /* 1. attention */
+  .attn { border-top-color: var(--danger); }
+  .alist { list-style: none; display: grid; gap: 8px; }
+  .alist a { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; text-decoration: none; color: var(--ink); font-size: 0.9rem; border-left: 5px solid; background: #fffdf7; transition: 0.2s; }
+  .alist a:hover { transform: translateX(4px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .alist .bad { border-color: var(--danger); background: #fdf0ee; }
+  .alist .warn { border-color: #e0912b; background: #fff6e8; }
+  .alist .go { border-color: #1c5d99; background: #eef5fc; }
+  .alist .ok { border-color: var(--good); background: #eef8f1; }
+  .alist .ic { font-size: 1.2rem; }
+  .alist .arrow { margin-left: auto; color: var(--gold-dark); font-weight: 600; }
+  .more { margin-top: 10px; background: none; border: 0; color: var(--emerald); font-family: inherit; font-size: 0.84rem; text-decoration: underline; cursor: pointer; }
+
+  /* 2. sales */
+  .today-line { font-size: 0.92rem; color: #5b6a60; }
+  .today-line b { color: var(--emerald); }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 18px; }
+  .kpi { background: #fffdf7; border: 2px solid #efe7d2; border-radius: 16px; padding: 14px 16px; text-align: left; font-family: inherit; cursor: pointer; transition: 0.25s; }
+  .kpi:hover { transform: translateY(-3px); }
+  .kpi.on { border-color: var(--gold); background: linear-gradient(160deg, #fffdf7, #fbf1d3); }
+  .kpi small { display: block; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: #6c7a70; }
+  .kpi b { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 1.7rem; color: var(--emerald); margin: 2px 0 6px; line-height: 1.1; }
+  .chg { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; }
+  .chg.up { background: #e1f4e8; color: var(--good); }
+  .chg.down { background: #fbe0de; color: var(--danger); }
+  .chg.flat { background: #eee9d8; color: #6c7a70; }
+  .chart { display: flex; align-items: flex-end; gap: 6px; height: 190px; padding: 16px 0 0; border-bottom: 2px solid var(--gold); }
+  .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-width: 0; }
+  .bar .val { font-size: 0.62rem; color: #5b6a60; margin-bottom: 3px; white-space: nowrap; }
+  .bar .fill { width: 100%; max-width: 46px; background: linear-gradient(180deg, var(--gold), var(--gold-dark)); border-radius: 6px 6px 0 0; }
+  .bar.now .fill { background: linear-gradient(180deg, var(--emerald), var(--night)); }
+  .bar.future .fill { opacity: 0.35; }
+  .labels { display: flex; gap: 6px; margin-top: 6px; }
+  .labels span { flex: 1; text-align: center; font-size: 0.68rem; color: #6c7a70; min-width: 0; overflow: hidden; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .fact { background: var(--sand); border-radius: 12px; padding: 8px 16px; font-size: 0.88rem; color: #5b6a60; }
+  .fact b { color: var(--emerald); font-size: 1rem; }
+
+  /* 3. orders + stock */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .pair { display: flex; gap: 12px; margin-bottom: 12px; }
+  .pair div { flex: 1; background: var(--sand); border-radius: 12px; padding: 10px 14px; }
+  .pair b { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--emerald); display: block; line-height: 1.1; }
+  .pair span { font-size: 0.76rem; color: #6c7a70; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: var(--emerald); padding: 8px 8px; border-bottom: 2px solid var(--gold); white-space: nowrap; }
+  td { padding: 10px 8px; border-bottom: 1px solid #efe7d2; font-size: 0.86rem; vertical-align: middle; }
+  td.num, th.num { text-align: right; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+  .pill.out { background: #fbe0de; color: var(--danger); }
+  .pill.low { background: #fdeed8; color: var(--warn); }
+  .pill.late { background: #fbe0de; color: var(--danger); }
+  .pill.warn { background: #fdeed8; color: var(--warn); }
+  .pill.new { background: #e1f4e8; color: var(--good); }
+  .pill.upcoming { background: #dcebf9; color: #1c5d99; }
+  .pill.running { background: #e1f4e8; color: var(--good); }
+  .muted { color: #6c7a70; font-size: 0.78rem; }
+  .none { text-align: center; padding: 22px 10px; color: #6c7a70; font-size: 0.88rem; }
+  .mbar { height: 8px; background: #e7e1cc; border-radius: 6px; overflow: hidden; width: 100px; margin-top: 4px; }
+  .mbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-dark)); }
+  .mbar.full i { background: var(--danger); }
+
+  /* 4. next 7 days */
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  .dcard { background: #fffdf7; border: 1.5px solid #efe7d2; border-radius: 14px; padding: 10px; min-height: 120px; }
+  .dcard.today { border-color: var(--emerald); background: #eef8f1; }
+  .dh { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed #e3d9bf; padding-bottom: 6px; margin-bottom: 8px; }
+  .dh b { color: var(--emerald); font-size: 0.9rem; }
+  .dh span { font-size: 0.74rem; color: #6c7a70; }
+  .ev { font-size: 0.76rem; padding: 4px 7px; border-radius: 8px; margin-bottom: 5px; line-height: 1.3; }
+  .ev small { display: block; color: #5b6a60; font-size: 0.68rem; }
+  .ev.cls { background: #dcebf9; color: #1c5d99; }
+  .ev.apt { background: #e1f4e8; color: var(--good); }
+  .ev.apt.pend { background: #fdeed8; color: var(--warn); }
+  .ev.fest { background: #fff3c9; color: #8a6d00; }
+  .ev.blk { background: #eee9d8; color: #6c7a70; }
+  .ev.free { background: transparent; color: #a6aca8; padding-left: 0; }
+
+  @media (max-width: 1000px) { .week { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } .kpis { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { main { padding: 18px 12px 50px; } .panel { padding: 16px; } .top h1 span { display: block; margin: 2px 0 0; } }
+  @media print { header, .btns, .denied, .more { display: none !important; } body { background: #fff; } .panel { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; } }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <h1>Zuhas Mehendi <span>Admin Panel</span></h1>
+    <nav>
+      <span class="who" id="who"></span>
+      <a href="admin-dashboard.html" class="on">Dashboard</a>
+      <a href="admin-orders.html">Orders</a>
+      <a href="admin.html">Products</a>
+      <a href="admin-classes.html">Classes</a>
+      <a href="admin-appointments.html">Appointments</a>
+      <a href="index.html">Home</a>
+      <button id="logout">Logout</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="denied" id="denied" style="display:none">
+    <h2>Admin only</h2>
+    <p id="deniedText">Please log in with the admin account to see the dashboard.</p>
+    <a href="login.html" class="btn-go">Go to Login</a>
+  </section>
+
+  <div id="app" style="display:none">
+
+    <div class="title">
+      <div>
+        <h2>Business Dashboard</h2>
+        <p id="subtitle">Loading…</p>
+      </div>
+      <div class="btns">
+        <button class="ghost" id="refresh">↻ Refresh</button>
+        <button class="ghost" id="print">🖨 Print</button>
+      </div>
+    </div>
+
+    <!-- 1. what needs doing -->
+    <section class="panel attn">
+      <h3>Needs your attention</h3>
+      <p class="sub">The things to do first today.</p>
+      <ul class="alist" id="attention"></ul>
+      <button class="more" id="moreBtn" style="display:none"></button>
+    </section>
+
+    <!-- 2. sales -->
+    <section class="panel">
+      <div class="phead">
+        <div><h3>Sales</h3><p class="today-line" id="todayLine"></p></div>
+        <span class="muted">Only orders marked Sent count. Delivery fee is not included.</span>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="chart" id="chart"></div>
+      <div class="labels" id="labels"></div>
+      <div class="facts" id="facts"></div>
+    </section>
+
+    <!-- 3. orders and low stock -->
+    <div class="two">
+      <section class="panel">
+        <div class="phead"><h3>📦 Orders to process</h3><a class="link" href="admin-orders.html">Open Orders →</a></div>
+        <p class="sub">Promised within 2 to 3 working days after payment.</p>
+        <div class="pair" id="pair"></div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Receipt</th><th>Customer</th><th class="num">Total</th><th>Waiting</th></tr></thead>
+          <tbody id="waitRows"></tbody>
+        </table></div>
+      </section>
+      <section class="panel">
+        <div class="phead"><h3>🧺 Low stock</h3><a class="link" href="admin.html">Update stock →</a></div>
+        <p class="sub">Out of stock, or likely to run out soon.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Product</th><th class="num">In stock</th><th>Alert</th><th class="num">Reorder</th></tr></thead>
+          <tbody id="restockRows"></tbody>
+        </table></div>
+      </section>
+    </div>
+
+    <!-- 4. next 7 days -->
+    <section class="panel">
+      <div class="phead">
+        <div><h3>🗓 Next 7 days</h3><p class="sub">Classes, appointments and festival weeks at a glance. ⏳ means the appointment is waiting for your confirmation.</p></div>
+        <div><a class="link" href="admin-appointments.html">Appointments →</a></div>
+      </div>
+      <div class="week" id="week"></div>
+    </section>
+
+    <!-- 5. class batches -->
+    <section class="panel">
+      <div class="phead">
+        <div><h3>🎓 Class batches</h3><p class="sub">Open and running batches.</p></div>
+        <a class="link" href="admin-classes.html">Manage classes →</a>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Course</th><th>Starts</th><th>Time and days</th><th>Seats</th><th>Paid</th><th>Status</th></tr></thead>
+        <tbody id="batchRows"></tbody>
+      </table></div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+  var data = null;
+  var agenda = null;
+  var period = 'month';
+  var showAll = false;
+
+  var NAMES = { week: 'This week', month: 'This month', year: 'This year' };
+  var PREV = { week: 'last week', month: 'last month (same days)', year: 'last year (same dates)' };
+  var FULL_DAYS = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
+  var DAYN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function money(n) { return 'Rs ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
+  function compact(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+    if (n >= 1e4) return Math.round(n / 1e3) + 'k';
+    if (n >= 1e3) return (n / 1e3).toFixed(1) + 'k';
+    return String(Math.round(n));
+  }
+  function showSize(s) {
+    if (s === 'Each') return '';
+    var m = /^([\d.]+)(g|kg|ml|l)$/.exec(s);
+    if (!m) return s;
+    return m[1] + ' ' + (m[2] === 'l' ? 'L' : m[2]);
+  }
+  function ageDays(d) { return Math.floor((Date.now() - new Date(d).getTime()) / 86400000); }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function pd(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function shortDate(s) { var x = pd(s); return x.getDate() + ' ' + MON[x.getMonth()] + ' ' + x.getFullYear(); }
+  function shortCourse(n) { return n.replace('Professional Mehendi Artistry: ', 'Professional · ').replace(' Mehendi Course', ''); }
+
+  // ---------- who is visiting? ----------
+  fetch('/me').then(function (r) { return r.json(); }).then(function (me) {
+    var who = document.getElementById('who');
+    if (me.loggedIn) {
+      who.textContent = '👤 ' + me.username + ' · ' + (me.role === 'admin' ? 'Admin' : 'Customer');
+      who.style.display = 'inline-block';
+    }
+    if (me.loggedIn && me.role === 'admin') {
+      document.getElementById('app').style.display = 'block';
+      load();
+      setInterval(load, 60000);
+    } else {
+      document.getElementById('denied').style.display = 'block';
+      if (me.loggedIn) document.getElementById('deniedText').textContent = 'You are logged in as ' + me.username + '. This page is only for the admin.';
+    }
+  }).catch(function () {
+    document.getElementById('denied').style.display = 'block';
+    document.getElementById('deniedText').textContent = 'Cannot reach the server. Is node server.js running?';
+  });
+
+  document.getElementById('logout').onclick = function () {
+    fetch('/logout', { method: 'POST' }).then(function () {
+      try { localStorage.removeItem('zm_user'); } catch (e) {}
+      window.location.href = 'index.html';
+    });
+  };
+  document.getElementById('refresh').onclick = load;
+  document.getElementById('print').onclick = function () { window.print(); };
+
+  // ---------- load ----------
+  function load() {
+    Promise.all([
+      fetch('/api/admin/dashboard').then(function (r) { return r.json(); }),
+      fetch('/api/admin/agenda').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ]).then(function (res) {
+      data = res[0];
+      agenda = res[1];
+      if (!data || !data.periods) { document.getElementById('subtitle').textContent = 'Could not load the dashboard. Check the terminal for errors.'; return; }
+      render();
+    }).catch(function () {
+      document.getElementById('subtitle').textContent = 'Cannot reach the server. Is node server.js running?';
+    });
+  }
+
+  function render() {
+    var now = new Date(data.generated);
+    document.getElementById('subtitle').textContent =
+      now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) +
+      ' · updated ' + now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    renderAttention();
+    renderSales();
+    renderOrders();
+    renderStock();
+    renderWeek();
+    renderBatches();
+  }
+
+  // ---------- 1. needs your attention ----------
+  function renderAttention() {
+    var items = [];
+    var pl = data.pipeline;
+    data.waiting.forEach(function (w) {
+      var d = ageDays(w.created_at);
+      if (d >= 2) items.push({ level: 'bad', icon: '⏰', text: 'Order ' + w.receipt_no + ' (' + w.customer_name + ') has waited ' + d + ' days. Posting is promised within 2 to 3 working days.', href: 'admin-orders.html' });
+    });
+    if (pl.pending.n) items.push({ level: 'warn', icon: '💳', text: plural(pl.pending.n, 'order is', 'orders are') + ' waiting for payment (' + money(pl.pending.amount) + ').', href: 'admin-orders.html' });
+    if (pl.paid.n) items.push({ level: 'go', icon: '📦', text: plural(pl.paid.n, 'paid order is', 'paid orders are') + ' ready to prepare and post.', href: 'admin-orders.html' });
+    var out = data.restock.filter(function (r) { return r.level === 'out'; }).length;
+    var low = data.restock.length - out;
+    if (out) items.push({ level: 'bad', icon: '🚫', text: plural(out, 'size is', 'sizes are') + ' out of stock.', href: 'admin.html' });
+    if (low) items.push({ level: 'warn', icon: '🧺', text: plural(low, 'size needs', 'sizes need') + ' restocking soon.', href: 'admin.html' });
+    if (agenda && Array.isArray(agenda.attention)) {
+      agenda.attention.forEach(function (a) { items.push({ level: a.level || 'go', icon: a.icon || '🔔', text: a.text, href: a.href || '#' }); });
+    }
+
+    var box = document.getElementById('attention');
+    var more = document.getElementById('moreBtn');
+    if (items.length === 0) {
+      box.innerHTML = '<li><a class="ok" href="admin-orders.html"><span class="ic">✅</span>Everything is under control. Nothing needs your attention right now.</a></li>';
+      more.style.display = 'none';
+      return;
+    }
+    var shown = showAll ? items : items.slice(0, 5);
+    box.innerHTML = shown.map(function (i) {
+      return '<li><a class="' + esc(i.level) + '" href="' + esc(i.href) + '"><span class="ic">' + i.icon + '</span><span>' + esc(i.text) + '</span><span class="arrow">→</span></a></li>';
+    }).join('');
+    if (items.length > 5) {
+      more.style.display = 'inline';
+      more.textContent = showAll ? 'Show fewer' : 'Show ' + (items.length - 5) + ' more';
+    } else {
+      more.style.display = 'none';
+    }
+  }
+  document.getElementById('moreBtn').onclick = function () { showAll = !showAll; renderAttention(); };
+
+  // ---------- 2. sales ----------
+  function changeHtml(p) {
+    if (p.change_pct === null) return p.revenue > 0 ? '<span class="chg up">New: nothing sold before</span>' : '<span class="chg flat">No sales yet</span>';
+    var cls = p.change_pct > 0 ? 'up' : p.change_pct < 0 ? 'down' : 'flat';
+    var arrow = p.change_pct > 0 ? '▲ ' : p.change_pct < 0 ? '▼ ' : '● ';
+    return '<span class="chg ' + cls + '">' + arrow + Math.abs(p.change_pct) + '% vs ' + esc(PREV[period] || 'before') + '</span>';
+  }
+
+  function renderSales() {
+    var t = data.periods.today;
+    document.getElementById('todayLine').innerHTML = 'Today: <b>' + money(t.revenue) + '</b> from ' + plural(t.orders, 'order', 'orders');
+
+    document.getElementById('kpis').innerHTML = ['week', 'month', 'year'].map(function (k) {
+      var p = data.periods[k];
+      var chg;
+      if (p.change_pct === null) chg = p.revenue > 0 ? '<span class="chg up">New</span>' : '<span class="chg flat">No sales yet</span>';
+      else chg = '<span class="chg ' + (p.change_pct > 0 ? 'up' : p.change_pct < 0 ? 'down' : 'flat') + '">' + (p.change_pct > 0 ? '▲ ' : p.change_pct < 0 ? '▼ ' : '● ') + Math.abs(p.change_pct) + '% vs ' + esc(PREV[k]) + '</span>';
+      return '<button class="kpi' + (period === k ? ' on' : '') + '" data-p="' + k + '"><small>' + NAMES[k] + '</small><b>' + money(p.revenue) + '</b>' + chg + '</button>';
+    }).join('');
+
+    var p = data.periods[period];
+    var series = data.series[period];
+    var mark = data.marks[period];
+    var max = 0;
+    series.forEach(function (s) { if (s.revenue > max) max = s.revenue; });
+    document.getElementById('chart').innerHTML = series.map(function (s, i) {
+      var h = max ? Math.max(s.revenue / max * 100, s.revenue > 0 ? 3 : 0) : 0;
+      var cls = 'bar' + (i === mark ? ' now' : '') + (i > mark ? ' future' : '');
+      var val = (period !== 'month' && s.revenue > 0) ? '<span class="val">' + compact(s.revenue) + '</span>' : '';
+      return '<div class="' + cls + '" title="' + esc((FULL_DAYS[s.label] || s.label) + ': ' + money(s.revenue)) + '">' + val + '<div class="fill" style="height:' + h + '%"></div></div>';
+    }).join('');
+    document.getElementById('labels').innerHTML = series.map(function (s, i) {
+      var show = period !== 'month' || i === 0 || (i + 1) % 5 === 0;
+      return '<span>' + (show ? esc(s.label) : '') + '</span>';
+    }).join('');
+
+    // each number has its own box, so nothing looks like a decimal
+    document.getElementById('facts').innerHTML =
+      '<span class="fact"><b>' + p.orders + '</b> ' + (p.orders === 1 ? 'order' : 'orders') + '</span>' +
+      '<span class="fact"><b>' + p.items + '</b> ' + (p.items === 1 ? 'item' : 'items') + ' sold</span>' +
+      '<span class="fact">Average order <b>' + money(p.avg_order) + '</b></span>' +
+      '<span class="fact">' + esc(NAMES[period]) + ' last time <b>' + money(p.prev_revenue) + '</b></span>';
+  }
+
+  document.getElementById('kpis').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-p]');
+    if (b) { period = b.getAttribute('data-p'); renderSales(); }
+  });
+
+  // ---------- 3. orders and low stock ----------
+  function renderOrders() {
+    var pl = data.pipeline;
+    document.getElementById('pair').innerHTML =
+      '<div><b>' + pl.pending.n + '</b><span>awaiting payment</span></div><div><b>' + pl.paid.n + '</b><span>paid, ready to post</span></div>';
+    var body = document.getElementById('waitRows');
+    var list = data.waiting.slice(0, 4);
+    if (list.length === 0) { body.innerHTML = '<tr><td colspan="4" class="none">🎉 No orders are waiting.</td></tr>'; return; }
+    body.innerHTML = list.map(function (w) {
+      var d = ageDays(w.created_at);
+      var age = d >= 2 ? '<span class="pill late">' + d + ' days</span>' : d === 1 ? '<span class="pill warn">1 day</span>' : '<span class="pill new">Today</span>';
+      return '<tr><td><b>' + esc(w.receipt_no) + '</b></td><td>' + esc(w.customer_name) + '</td><td class="num">' + money(w.total) + '</td><td>' + age + '</td></tr>';
+    }).join('');
+  }
+
+  function renderStock() {
+    var body = document.getElementById('restockRows');
+    if (data.restock.length === 0) { body.innerHTML = '<tr><td colspan="4" class="none">✅ All products have enough stock.</td></tr>'; return; }
+    var list = data.restock.slice(0, 6);
+    var html = list.map(function (r) {
+      var sz = showSize(r.pack_size);
+      return '<tr><td>' + esc(r.name) + (sz ? ' <span class="muted">(' + esc(sz) + ')</span>' : '') + '</td><td class="num">' + r.stock + '</td>' +
+        '<td><span class="pill ' + (r.level === 'out' ? 'out' : 'low') + '">' + (r.level === 'out' ? 'Out of stock' : 'Low') + '</span></td>' +
+        '<td class="num">' + (r.suggested === null ? '<span class="muted">-</span>' : '<b>' + r.suggested + '</b>') + '</td></tr>';
+    }).join('');
+    if (data.restock.length > 6) html += '<tr><td colspan="4" class="muted">and ' + (data.restock.length - 6) + ' more. Open Products to see all.</td></tr>';
+    body.innerHTML = html;
+  }
+
+  // ---------- 4. next 7 days ----------
+  function renderWeek() {
+    var box = document.getElementById('week');
+    if (!agenda || !Array.isArray(agenda.week)) {
+      box.innerHTML = '<p class="muted">The weekly view appears here once classes and appointments are set up.</p>';
+      return;
+    }
+    box.innerHTML = agenda.week.map(function (d, i) {
+      var dt = pd(d.date);
+      var lines = '';
+      if (d.festival) lines += '<div class="ev fest">🎉 ' + esc(d.festival) + '</div>';
+      if (d.blocked) lines += '<div class="ev blk">⛔ ' + esc(d.blocked) + '</div>';
+      d.classes.forEach(function (c) {
+        lines += '<div class="ev cls">🎓 ' + (c.starts ? 'New batch: ' : '') + esc(shortCourse(c.course)) + '<small>' + esc(c.time) + '</small></div>';
+      });
+      d.appointments.forEach(function (a) {
+        lines += '<div class="ev apt' + (a.status === 'pending' ? ' pend' : '') + '">📅 ' + esc(a.time) + ' · ' + esc(a.name) + (a.status === 'pending' ? ' ⏳' : ' ✓') + '</div>';
+      });
+      if (!lines) lines = '<div class="ev free">Free day</div>';
+      return '<div class="dcard' + (i === 0 ? ' today' : '') + '"><div class="dh"><b>' + (i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DAYN[dt.getDay()]) + '</b><span>' + dt.getDate() + ' ' + MON[dt.getMonth()] + '</span></div>' + lines + '</div>';
+    }).join('');
+  }
+
+  // ---------- 5. class batches ----------
+  function renderBatches() {
+    var body = document.getElementById('batchRows');
+    if (!agenda || !Array.isArray(agenda.batches)) { body.innerHTML = '<tr><td colspan="6" class="none">Class batches appear here once classes are set up.</td></tr>'; return; }
+    if (agenda.batches.length === 0) { body.innerHTML = '<tr><td colspan="6" class="none">No open batches. <a class="link" href="admin-classes.html">Add a batch</a></td></tr>'; return; }
+    body.innerHTML = agenda.batches.slice(0, 6).map(function (b) {
+      var pct = Math.round(b.taken / b.seats * 100);
+      return '<tr><td><b>' + esc(shortCourse(b.course)) + '</b></td><td>' + esc(shortDate(b.start_date)) + '</td>' +
+        '<td>' + esc(b.time) + '<div class="muted">' + esc(b.days.map(function (n) { return DAYN[n]; }).join(' · ')) + '</div></td>' +
+        '<td><b>' + b.taken + ' of ' + b.seats + '</b><div class="mbar' + (b.taken >= b.seats ? ' full' : '') + '"><i style="width:' + pct + '%"></i></div></td>' +
+        '<td>' + b.paid + ' paid<div class="muted">' + (b.taken - b.paid) + ' not paid</div></td>' +
+        '<td><span class="pill ' + b.state + '">' + (b.state === 'running' ? 'Running' : 'Upcoming') + '</span></td></tr>';
+    }).join('');
+  }
+</script>
+
+</body>
+</html>
